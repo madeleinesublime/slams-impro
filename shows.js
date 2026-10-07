@@ -92,8 +92,8 @@
     },
     {
       date: "2026-11-07", time: "20:00", venue: "kransen", price: 150,
-      series: "fiction", desc: "fiction",
-      sv: "Slams Fiction (med gäst)", en: "Slams Fiction (with a guest)",
+      series: "fiction", desc: "fiction", guestPhoto: "nattaget.jpg",
+      sv: "Slams Fiction med Nattåget", en: "Slams Fiction with Nattåget",
       tickets: {
         status: "onsale", host: "own", validFrom: "2026-08-08",
         url: "https://presensimpro.culmas.io/show/GNqfvDOK5xXIyrjXRh2C?from=component-api"
@@ -113,8 +113,8 @@
       series: "fiction", desc: "fiction", guestPhoto: "knut.jpg",
       sv: "Slams Fiction med Knut", en: "Slams Fiction with Knut",
       tickets: {
-        status: "soon", host: "own",
-        url: "https://presensimpro.se/forestallningar/?#kransenshower"
+        status: "onsale", host: "own", validFrom: "2026-10-07",
+        url: "https://presensimpro.culmas.io/show/n9zRh0LffVP0pTYttFol?from=component-api"
       }
     },
     {
@@ -122,8 +122,8 @@
       series: "fiction", desc: "fiction",
       sv: "Slams Fiction med Dramatiska", en: "Slams Fiction with Dramatiska",
       tickets: {
-        status: "soon", host: "own",
-        url: "https://presensimpro.se/forestallningar/?#kransenshower"
+        status: "onsale", host: "own", validFrom: "2026-10-07",
+        url: "https://presensimpro.culmas.io/show/7crplG17XjqZIeBvWVXH?from=component-api"
       }
     },
     {
