@@ -156,8 +156,7 @@
       },
       form: { name: "Namn", email: "Mejl", occasion: "Vad är det för tillfälle?", message: "Berätta mer", send: "Skicka förfrågan", note: "Öppnar din mejlklient med allt ifyllt till slamsimpro@gmail.com." },
       footer: {
-        presens: "Slams är en del av Presens Impro.",
-        credit: "Gillar du vår hemsida? Hör av dig till <span class='credit-mail'>madeleine.kalin [at] gmail.com</span> om du behöver hjälp att bygga din egen."
+        presens: "Slams är en del av Presens Impro."
       }
     },
     en: {
@@ -312,8 +311,7 @@
       },
       form: { name: "Name", email: "Email", occasion: "What's the occasion?", message: "Tell us more", send: "Send request", note: "Opens your mail client with everything filled in to slamsimpro@gmail.com." },
       footer: {
-        presens: "Slams is part of Presens Impro.",
-        credit: "Like our website? Get in touch at <span class='credit-mail'>madeleine.kalin [at] gmail.com</span> if you need help building your own."
+        presens: "Slams is part of Presens Impro."
       }
     }
   };
@@ -401,26 +399,8 @@
     renderMemberRoles();
     renderQuote();
     renderSuggestion();
-    upgradeContactMail();
     buildFaqSchema();
     buildEventsSchema();
-  }
-
-  // Madeleine's private address, so it is never written out in full anywhere in
-  // the source — address harvesters mostly just regex for user@domain, and
-  // neither the HTML nor this file contains that shape. Without JavaScript the
-  // "[at]" spelling stays readable; with it, you get a real mailto link.
-  // Must run after the data-i18n-html pass, which rewrites the paragraph.
-  function upgradeContactMail() {
-    const address = ["madeleine.kalin", "gmail", "com"];
-    const joined = `${address[0]}@${address[1]}.${address[2]}`;
-
-    document.querySelectorAll(".credit-mail").forEach((el) => {
-      const link = document.createElement("a");
-      link.href = `mailto:${joined}`;
-      link.textContent = joined;
-      el.replaceChildren(link);
-    });
   }
 
   function setMeta(attr, key, value) {

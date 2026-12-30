@@ -1101,17 +1101,6 @@ figcaption { position: relative; min-height: 58px; }
   max-width: 22ch;
   text-wrap: balance;
 }
-.footer-credit {
-  margin: 26px 0 0;
-  font-size: 14px;
-  font-weight: 500;
-  max-width: 46ch;
-  opacity: 0.85;
-  text-wrap: pretty;
-}
-.footer-credit a { color: var(--cream); text-decoration: underline; }
-.footer-credit a:hover, .footer-credit a:focus-visible { color: var(--ink); }
-
 /* Back to top (mobile only) */
 .to-top {
   display: none;
