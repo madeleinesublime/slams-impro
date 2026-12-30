@@ -4,6 +4,7 @@
 //
 // Skriptet rör bara det som ligger mellan markörerna i HTML-filerna:
 //
+//   <!-- cards:start --> ... <!-- cards:end -->      datumkort
 //   <!-- shows:start --> ... <!-- shows:end -->      kommande shower
 //   <!-- history:start --> ... <!-- history:end -->  tidigare shower
 //   <!-- events:start --> ... <!-- events:end -->    JSON-LD med alla event
@@ -33,102 +34,79 @@ const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const MONTHS_SV = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
-const WEEKDAYS_SV = ["sön", "mån", "tis", "ons", "tors", "fre", "lör"];
+const MONTHS_LONG = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti",
+  "september", "oktober", "november", "december"];
 
 // Läs datumdelarna direkt ur strängen så att den renderade dagen aldrig beror
 // på tidszonen där bygget körs.
-function svDate(show) {
-  const [, month, day] = show.date.split("-").map(Number);
-  return `${day} ${MONTHS_SV[month - 1]}`;
+const parts = (show) => show.date.split("-").map(Number);
+const venueLabel = (show) => data.venueOf(show).label.sv;
+const clock = (show) => show.time.replace(":", ".");
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August",
+  "September", "October", "November", "December"];
+// Engelskan läggs i data-en; site.js byter vid språkval.
+const en = (text) => `data-en="${esc(text)}"`;
+
+function guestImage(show, base, attrs) {
+  return `<img ${attrs}src="${base}assets/guests/${esc(show.guestPhoto)}" alt="Gäst: ${esc(show.sv.replace("Slams Fiction med ", ""))}" width="480" height="480" loading="lazy">`;
 }
 
-function svWeekday(show) {
-  return WEEKDAYS_SV[new Date(show.date + "T12:00:00Z").getUTCDay()];
-}
+// -------------------------------------------------------- datumkort och rader
 
-function svMeta(show) {
-  const venue = data.venueOf(show);
-  const price = show.price ? ` · ${show.price} kr` : "";
-  return `${svWeekday(show)} ${show.time} · ${venue.label.sv}${price}`;
-}
-
-// ---------------------------------------------------------------- showlistan
-
-const TICKET_LABEL_SV = {
-  own: "Biljett",
-  presens: "Biljett hos Presens Impro",
-  improvisationsteatern: "Biljett hos Improvisationsteatern"
-};
-
-const TICKET_I18N_KEY = {
-  own: "shows.buy",
-  presens: "shows.buyPresens",
-  improvisationsteatern: "shows.buyGuest"
-};
-
-function ticketMarkup(show) {
-  const t = show.tickets;
-  if (t.status === "soon") {
-    return `        <span class="show-soon" data-i18n="shows.soon">Biljetter släpps senare</span>`;
-  }
-
-  const newTab = `<span class="visually-hidden"> (öppnas i ny flik)</span>`;
-  if (t.host === "own") {
-    return `        <a class="btn btn-ghost" href="${esc(t.url)}" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>`;
-  }
-  return `        <a class="show-link" href="${esc(t.url)}" target="_blank" rel="noopener" data-i18n-html="${TICKET_I18N_KEY[t.host]}">${TICKET_LABEL_SV[t.host]}${newTab}</a>`;
-}
-
-// Gästspel får en etikett i stället för gästfoto; egna shower tvärtom.
-function nameRow(show) {
-  const name = `<span class="show-name">${esc(show.sv)}</span>`;
-
-  if (!data.isFiction(show)) {
-    return [
-      `          <span class="show-name-row">`,
-      `            ${name}`,
-      `            <span class="show-tag" data-i18n="shows.guestTag">Gästspel</span>`,
-      `          </span>`
-    ].join("\n");
-  }
-
-  if (!show.guestPhoto) return `          ${name}`;
-
+function card(show, base) {
+  const [, month, day] = parts(show);
+  const picture = show.guestPhoto ? guestImage(show, base, "") : `<span class="tba" ${en("Guest announced soon")}>Gästen avslöjas snart</span>`;
   return [
-    `          <span class="show-name-row">`,
-    `            ${name}`,
-    `            <img class="guest-photo" src="{BASE}assets/guests/${esc(show.guestPhoto)}" alt="" width="480" height="480" loading="lazy">`,
-    `          </span>`
+    `      <a class="card" href="${esc(show.tickets.url)}" target="_blank" rel="noopener" data-start="${data.startTime(show)}">`,
+    `        ${picture}`,
+    `        <span class="day">${day}</span>`,
+    `        <span class="month" ${en(MONTHS_EN[month - 1])}>${MONTHS_LONG[month - 1]}</span>`,
+    `        <span class="what" ${en(show.en.replace("Slams Fiction ", ""))}>${esc(show.sv.replace("Slams Fiction ", ""))}</span>`,
+    `        <span class="go" ${en("Tickets →")}>Biljett →</span>`,
+    `      </a>`
   ].join("\n");
 }
 
-function showItem(show, isPast) {
-  const classes = ["show-item"];
-  if (!data.isFiction(show)) classes.push("show-item--guest");
-
-  if (isPast) classes.push("show-item--past");
-  const year = isPast ? ` ${show.date.slice(0, 4)}` : "";
-
+function row(show, base, isPast) {
+  const [year, month, day] = parts(show);
+  const picture = show.guestPhoto
+    ? guestImage(show, base, `class="pic" `)
+    : isPast ? "" : `<span class="pic pic-empty"></span>`;
+  const meta = isPast
+    ? `${venueLabel(show)} · ${year}`
+    : `${clock(show)} · ${venueLabel(show)} · ${show.price} kr`;
+  const metaEn = isPast ? meta : `${clock(show)} · ${data.venueOf(show).label.en} · ${show.price} SEK`;
+  let ticket = "";
+  if (!isPast) {
+    ticket = show.tickets.status === "soon"
+      ? `<span class="meta" ${en("Tickets released later")}>Biljetter släpps senare</span>`
+      : `<a class="btn btn-ghost" href="${esc(show.tickets.url)}" target="_blank" rel="noopener" ${en("Tickets")}>Biljett</a>`;
+  }
   return [
-    `      <li class="${classes.join(" ")}" data-show-date="${show.date}">`,
-    `        <time class="show-date" datetime="${show.date}T${show.time}">${svDate(show)}${year}</time>`,
-    `        <div class="show-info">`,
-    nameRow(show),
-    `          <span class="show-meta">${esc(svMeta(show))}</span>`,
-    `        </div>`,
-    ticketMarkup(show),
+    `      <li class="row" data-start="${data.startTime(show)}">`,
+    `        <time class="when" datetime="${show.date}T${show.time}" ${en(`${day} ${MONTHS_EN[month - 1].slice(0, 3)}`)}>${day} ${MONTHS_SV[month - 1]}</time>`,
+    picture && `        ${picture}`,
+    `        <span class="info"><span class="name" ${en(show.en)}>${esc(show.sv)}</span><span class="meta" ${en(metaEn)}>${esc(meta)}</span></span>`,
+    ticket && `        ${ticket}`,
     `      </li>`
-  ].join("\n");
+  ].filter(Boolean).join("\n");
 }
 
-// filter: "fiction" ger bara Slams Fiction-kvällarna, annars alla shower.
-// base: sökvägsprefix för sidor som inte ligger i roten.
-// past: true ger historiken, false de kommande showerna.
-function showList(filter, base, past, now) {
-  const list = (filter === "fiction" ? SHOWS.filter(data.isFiction) : SHOWS)
-    .filter((show) => (data.startTime(show) < now) === past);
-  return list.map((show) => showItem(show, past)).join("\n").replaceAll("{BASE}", base);
-}
+const isPastShow = (show, now) => data.startTime(show) < now;
+
+const BLOCKS = {
+  cards: (page, now) => SHOWS
+    .filter((show) => !isPastShow(show, now) && (page.filter !== "fiction" || data.isFiction(show)))
+    .map((show) => card(show, page.base)).join("\n"),
+  shows: (page, now) => SHOWS
+    .filter((show) => !isPastShow(show, now))
+    .map((show) => row(show, page.base, false)).join("\n"),
+  history: (page, now) => SHOWS
+    .filter((show) => isPastShow(show, now))
+    .reverse()
+    .map((show) => row(show, page.base, true)).join("\n"),
+  events: (page, now) => eventsJsonLd(page.filter, now)
+};
 
 // ------------------------------------------------------------ strukturerad data
 
@@ -177,7 +155,7 @@ function eventOf(show, now) {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     inLanguage: "sv",
-    url: data.isFiction(show) ? `${SITE}/slams-fiction/` : `${SITE}/#shows`,
+    url: data.isFiction(show) ? `${SITE}/slams-fiction/` : `${SITE}/shower/`,
     image: `${SITE}/assets/hero-slams.jpg`,
     description: DESCRIPTIONS[show.desc].sv,
     location: placeOf(show),
@@ -239,20 +217,17 @@ function replaceBlock(source, marker, body, file) {
 
 const now = Date.now();
 
+// blocks: vilka markörer sidan har och som ska fyllas i.
 const PAGES = [
-  { file: "index.html", filter: null, base: "" },
-  { file: "slams-fiction/index.html", filter: "fiction", base: "../" }
+  { file: "index.html", base: "", filter: null, blocks: ["cards", "events"] },
+  { file: "shower/index.html", base: "../", filter: null, blocks: ["shows", "history", "events"] },
+  { file: "slams-fiction/index.html", base: "../", filter: "fiction", blocks: ["cards", "events"] }
 ];
 
 for (const page of PAGES) {
   const path = join(ROOT, page.file);
   let html = readFileSync(path, "utf8");
-  const history = showList(page.filter, page.base, true, now);
-  html = replaceBlock(html, "shows", showList(page.filter, page.base, false, now), page.file);
-  html = replaceBlock(html, "history", history, page.file);
-  // Göm rubriken "Tidigare shower" så länge det inte finns någon historik.
-  html = html.replace(/<details class="show-history"( hidden)?>/, `<details class="show-history"${history ? "" : " hidden"}>`);
-  html = replaceBlock(html, "events", eventsJsonLd(page.filter, now), page.file);
+  for (const name of page.blocks) html = replaceBlock(html, name, BLOCKS[name](page, now), page.file);
   writeFileSync(path, html);
   console.log(`skrev ${page.file}`);
 }
@@ -260,18 +235,19 @@ for (const page of PAGES) {
 // Sitemapen får dagens datum som lastmod — den ändras i praktiken varje gång
 // showlistan gör det.
 const today = new Date().toISOString().slice(0, 10);
+const URLS = [
+  ["", "1.0"], ["shower/", "0.9"], ["slams-fiction/", "0.8"], ["ensemblen/", "0.6"], ["om-impro/", "0.6"],
+  ["fragor-och-svar/", "0.6"], ["ga-kurs/", "0.6"], ["anlita-oss/", "0.7"]
+];
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...[
-    { loc: `${SITE}/`, priority: "1.0" },
-    { loc: `${SITE}/slams-fiction/`, priority: "0.8" }
-  ].flatMap((u) => [
+  ...URLS.flatMap(([path, priority]) => [
     "  <url>",
-    `    <loc>${u.loc}</loc>`,
+    `    <loc>${SITE}/${path}</loc>`,
     `    <lastmod>${today}</lastmod>`,
     "    <changefreq>monthly</changefreq>",
-    `    <priority>${u.priority}</priority>`,
+    `    <priority>${priority}</priority>`,
     "  </url>"
   ]),
   "</urlset>",

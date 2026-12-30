@@ -17,11 +17,14 @@ funkar den — med ett undantag: showdatan genereras.
 Byggskriptet skriver om det som ligger mellan markörerna
 
 ```
+<!-- cards:start -->  …  <!-- cards:end -->     datumkorten
 <!-- shows:start -->  …  <!-- shows:end -->     showlistan
+<!-- history:start --> … <!-- history:end -->   tidigare shower
 <!-- events:start --> …  <!-- events:end -->    JSON-LD med alla event
 ```
 
-i `index.html` och `slams-fiction/index.html`, och regenererar `sitemap.xml`.
+i `index.html`, `shower/` och `slams-fiction/`, och regenererar
+`sitemap.xml`.
 Rör inget annat i filerna — resten är handskrivet och lämnas orört.
 
 **Varför ett byggsteg?** Showdatan behöver finnas i HTML:en även för besökare
@@ -29,20 +32,33 @@ och crawlers utan JavaScript. Innan detta stod varje show på tre ställen
 (listan, en array i `script.js` och JSON-LD:n), vilket gled isär: passerade
 shower låg kvar i strukturerad data som köpbara.
 
-Vid körning läser `script.js` samma `shows.js` och uppdaterar listan efter
-språkval, markerar passerade shower och tar bort deras erbjudande ur
-JSON-LD:n — så datan blir rätt även om någon glömmer köra bygget.
+Vid körning döljer `site.js` shower som redan börjat, även om ingen kört
+bygget.
 
 ## Sidor
 
 | Fil | URL |
 | --- | --- |
 | `index.html` | `/` |
+| `shower/index.html` | `/shower/` |
 | `slams-fiction/index.html` | `/slams-fiction/` |
-| `intro.html` | showintrot (nås via BOM!-märket) |
+| `ensemblen/index.html` | `/ensemblen/` |
+| `om-impro/index.html` | `/om-impro/` |
+| `fragor-och-svar/index.html` | `/fragor-och-svar/` |
+| `ga-kurs/index.html` | `/ga-kurs/` |
+| `anlita-oss/index.html` | `/anlita-oss/` |
 | `404.html` | felsida |
 
-Texten på båda sidorna finns på svenska och engelska i `COPY` i `script.js`.
-HTML:en innehåller den svenska versionen; `data-i18n`-attributen byter ut den
-vid språkval. Nya sidor sätter `data-page` på `<body>` och lägger sin titel och
-metabeskrivning under `pages` i `COPY`.
+Sidorna delar `site.css` och `site.js`. Bilderna ligger i `assets/web/`.
+Kursdatumen på `/ga-kurs/` är handskrivna och uppdateras för hand.
+
+`intro.html` (showintrot) nås via namnet Slams i sidfoten.
+
+De gamla filerna `styles.css` och `script.js` används bara av `404.html`.
+
+## Svenska och engelska
+
+Svenskan står direkt i HTML-filerna och engelskan i `data-en` (samt
+`data-en-alt` och `data-en-aria-label`) på samma element. Ändrar du en text,
+ändra båda. `site.js` byter språk och kommer ihåg valet. Titel och beskrivning
+på engelska står på `<html>`. Showblocken får engelskan ur `shows.js`.

@@ -1,760 +1,83 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="sv" data-title-en="Slams – improv theatre and comedy in Stockholm" data-desc-en="Slams are seven improvisers playing improvised comedy in Stockholm. See upcoming shows, buy tickets or hire us.">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slams — improviserad komedi från Midsommarkransen</title>
-<meta name="description" content="Slams är sju improvisatörer som bygger scener, karaktärer och hela världar utifrån publikens förslag. Se kommande shower i Midsommarkransen eller anlita oss.">
+<script>document.documentElement.classList.add("js");</script>
+<title>Slams – improteater och humor i Stockholm</title>
+<meta name="description" content="Slams är sju improvisatörer som spelar improviserad komedi i Stockholm. Se kommande shower i Midsommarkransen, köp biljett eller anlita oss.">
 <link rel="canonical" href="https://slamsimpro.se/">
-<meta property="og:title" content="Slams — improviserad komedi">
-<meta property="og:description" content="Improviserad komedi som skapas i ögonblicket. Sju improvisatörer, Midsommarkransen.">
-<meta property="og:image" content="https://slamsimpro.se/assets/slams-logo-stacked.png">
-<meta property="og:image:alt" content="Slams logotyp">
+<meta property="og:title" content="Slams – improteater och humor i Stockholm">
+<meta property="og:description" content="Slams är sju improvisatörer som spelar improviserad komedi i Stockholm. Se kommande shower i Midsommarkransen, köp biljett eller anlita oss.">
+<meta property="og:image" content="https://slamsimpro.se/assets/web/bild-028.jpg">
 <meta property="og:url" content="https://slamsimpro.se/">
 <meta property="og:site_name" content="Slams">
 <meta property="og:locale" content="sv_SE">
-<meta property="og:locale:alternate" content="en_GB">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="assets/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&amp;display=swap">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
 </head>
-<body data-page="home">
-<a class="skip-link" href="#main-content">Hoppa till innehållet</a>
-
-<header class="site-header">
-  <div class="header-inner">
-    <a href="#top" class="brand">
-      <img src="assets/slams-logo-inline.png" alt="Slams — improviserad komedi" class="brand-logo">
-    </a>
-
-    <nav class="main-nav" aria-label="Huvudmeny">
-      <ul>
-        <li><a href="#shows" data-i18n="nav.shows">Shower</a></li>
-        <li><a href="#ensemble" data-i18n="nav.ensemble">Ensemblen</a></li>
-        <li><a href="#impro" data-i18n="nav.impro">Vad är impro?</a></li>
-        <li><a href="#faq" data-i18n="nav.faq">Frågor &amp; svar</a></li>
-        <li><a href="#hire" data-i18n="nav.hire">Anlita oss</a></li>
-      </ul>
-
-      <div class="lang-switch" role="group" aria-label="Välj språk / choose language">
-        <button type="button" id="lang-sv" class="lang-btn is-active" aria-pressed="true">SV</button>
-        <button type="button" id="lang-en" class="lang-btn" aria-pressed="false">EN</button>
-      </div>
-
-      <a class="btn btn-primary" href="https://presensimpro.se/forestallningar/?#kransenshower" target="_blank" rel="noopener" data-i18n-html="nav.tickets">Biljetter<span class="visually-hidden"> (öppnas i ny flik)</span></a>
-    </nav>
-  </div>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content">Hoppa till innehållet</a>
+<header class="hero hero-home">
+  <img src="assets/web/bild-028.jpg" alt="Scenbild från en Slams-kväll" data-en-alt="A scene from a Slams night" width="1600" height="1400" class="hero-img" style="object-position:center 35%" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <nav class="nav" aria-label="Huvudmeny" data-en-aria-label="Main menu"><a class="brand" href="./">Slams</a><div class="lang" role="group" aria-label="Språk / language"><button type="button" data-lang="sv" aria-pressed="true">SV</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Meny" data-en-aria-label="Menu"><span></span></button><ul id="nav-list"><li><a href="shower/" data-en="Shows">Shower</a></li><li><a href="slams-fiction/">Slams Fiction</a></li><li><a href="ensemblen/" data-en="The ensemble">Ensemblen</a></li><li><a href="om-impro/" data-en="About improv">Om impro</a></li><li><a href="fragor-och-svar/" data-en="Q&amp;amp;A">Frågor &amp; svar</a></li><li><a href="ga-kurs/" data-en="Take a course">Gå kurs</a></li><li><a href="anlita-oss/" data-en="Hire us">Anlita oss</a></li></ul></nav>
+  <div class="hero-copy"><p class="kicker" data-en="Improv theatre in Stockholm">Improteater i Stockholm</p><h1 data-en="Nobody knows&lt;br&gt;what will happen">Ingen vet vad<br>som kommer hända</h1><p class="lead" data-en="Neither do we. Seven improvisers play comedy from your suggestions, with no script at all.">Inte vi heller. Sju improvisatörer spelar komedi på era förslag, helt utan manus.</p><a class="btn" href="shower/" data-en="Buy tickets">Köp biljett</a></div>
 </header>
-
-<main id="main-content">
-
-  <section id="top" class="hero" aria-labelledby="hero-heading">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <h1 id="hero-heading" data-i18n="hero.title">Ingen vet vad som kommer hända. Inte vi heller.</h1>
-        <div class="lead" data-i18n-html="hero.lead">
-          <p>Vi är sju improvisatörer som skapar improviserad komedi i Stockholm – helt i stunden, utan manus och utan plan. Med publikens förslag bygger vi scener, karaktärer och världar som aldrig har funnits förut och aldrig kommer tillbaka.</p>
-          <p>Allt kan hända. Målet är bara att ni ska skratta hela vägen hem.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-actions">
-      <a class="btn btn-primary btn-large" href="https://presensimpro.se/forestallningar/?#kransenshower" target="_blank" rel="noopener" data-i18n="hero.cta">Köp biljett</a>
-      <p class="countdown">
-        <span class="countdown-label" data-i18n="hero.countdown">Nästa show om</span>
-        <time id="countdown-value" class="countdown-value">—</time>
-      </p>
-    </div>
-
-    <div class="hero-banner-wrap">
-      <img src="assets/hero-slams.jpg" width="1254" height="1254" class="hero-banner"
-           alt="Slams sju improvisatörer tätt ihop framför ett fönster med färgade ljusslingor"
-           data-i18n-alt="hero.bannerAlt" fetchpriority="high">
-      <button type="button" id="pow-trigger" class="burst-button pow-button" aria-label="Klicka för en rolig överraskning">
-        <span class="burst-dots" aria-hidden="true"></span>
-        <span class="burst-shape burst-shape-dark" aria-hidden="true"></span>
-        <span class="burst-shape burst-shape-fill pow-fill" aria-hidden="true"></span>
-        <span class="burst-text" aria-hidden="true">POW!</span>
-      </button>
-    </div>
-  </section>
-
-  <div class="wave-divider" aria-hidden="true">
-    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
-      <path d="M0,66 C240,8 480,10 720,50 C960,92 1200,112 1440,70 L1440,120 L0,120 Z" fill="#E8A22B"></path>
-    </svg>
-    <div class="wave-dots"></div>
-  </div>
-
-  <section id="shows" class="shows" aria-labelledby="shows-heading">
-    <div class="section-head">
-      <h2 id="shows-heading" data-i18n="shows.title">Vårens shower</h2>
-    </div>
-
-    <ul class="show-list">
-      <!-- shows:start -->
-      <li class="show-item" data-show-date="2027-01-22">
-        <time class="show-date" datetime="2027-01-22T19:30">22 jan</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Slams Fiction med Lilla Improteatern</span>
-            <img class="guest-photo" src="assets/guests/lilla-improteatern.jpg" alt="" width="480" height="480" loading="lazy">
-          </span>
-          <span class="show-meta">fre 19:30 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="btn btn-ghost" href="https://presensimpro.culmas.io/show/x0K0hO0UjRgzaJFJ1WqR?from=component-api" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>
-      </li>
-      <li class="show-item" data-show-date="2027-02-19">
-        <time class="show-date" datetime="2027-02-19T19:30">19 feb</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Slams Fiction med Köttet</span>
-            <img class="guest-photo" src="assets/guests/kottet.jpg" alt="" width="480" height="480" loading="lazy">
-          </span>
-          <span class="show-meta">fre 19:30 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="btn btn-ghost" href="https://presensimpro.culmas.io/show/yfuuZhJhTXYU2HzA4IUM?from=component-api" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>
-      </li>
-      <li class="show-item" data-show-date="2027-03-12">
-        <time class="show-date" datetime="2027-03-12T19:30">12 mar</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Slams Fiction med Erik och My</span>
-            <img class="guest-photo" src="assets/guests/erik-och-my.jpg" alt="" width="480" height="480" loading="lazy">
-          </span>
-          <span class="show-meta">fre 19:30 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="btn btn-ghost" href="https://presensimpro.culmas.io/show/eLLr2tMaNBFKeaCe3cNG?from=component-api" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>
-      </li>
-      <li class="show-item" data-show-date="2027-04-16">
-        <time class="show-date" datetime="2027-04-16T19:30">16 apr</time>
-        <div class="show-info">
-          <span class="show-name">Slams Fiction med gäst</span>
-          <span class="show-meta">fre 19:30 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="btn btn-ghost" href="https://presensimpro.culmas.io/show/QsJmtdr7KVJfMcChvT34?from=component-api" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>
-      </li>
-      <li class="show-item" data-show-date="2027-05-21">
-        <time class="show-date" datetime="2027-05-21T19:30">21 maj</time>
-        <div class="show-info">
-          <span class="show-name">Slams Fiction med gäst</span>
-          <span class="show-meta">fre 19:30 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="btn btn-ghost" href="https://presensimpro.culmas.io/show/czvSubQDq5uZ5cbqPdkV?from=component-api" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>
-      </li>
-<!-- shows:end -->
-    </ul>
-
-    <details class="show-history">
-      <summary data-i18n="shows.history">Tidigare shower</summary>
-      <ul class="show-list">
-      <!-- history:start -->
-      <li class="show-item show-item--guest show-item--past" data-show-date="2026-08-29">
-        <time class="show-date" datetime="2026-08-29T20:00">29 aug 2026</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Klubb Kransen</span>
-            <span class="show-tag" data-i18n="shows.guestTag">Gästspel</span>
-          </span>
-          <span class="show-meta">lör 20:00 · Midsommarkransen · 120 kr</span>
-        </div>
-        <a class="show-link" href="https://presensimpro.culmas.io/show/W77OlIMh9rlFUS9PAHh3?from=component-api" target="_blank" rel="noopener" data-i18n-html="shows.buyPresens">Biljett hos Presens Impro<span class="visually-hidden"> (öppnas i ny flik)</span></a>
-      </li>
-      <li class="show-item show-item--past" data-show-date="2026-09-19">
-        <time class="show-date" datetime="2026-09-19T20:00">19 sep 2026</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Slams Fiction med Sista kvarten</span>
-            <img class="guest-photo" src="assets/guests/sista-kvarten.jpg" alt="" width="480" height="480" loading="lazy">
-          </span>
-          <span class="show-meta">lör 20:00 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="btn btn-ghost" href="https://presensimpro.culmas.io/show/uQ2tW2vODfqXUoJtY4xK?from=component-api" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>
-      </li>
-      <li class="show-item show-item--guest show-item--past" data-show-date="2026-10-09">
-        <time class="show-date" datetime="2026-10-09T20:00">9 okt 2026</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Klubb Kransen</span>
-            <span class="show-tag" data-i18n="shows.guestTag">Gästspel</span>
-          </span>
-          <span class="show-meta">fre 20:00 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="show-link" href="https://presensimpro.culmas.io/show/lABPUiGDMRERrDl90GRx?from=component-api" target="_blank" rel="noopener" data-i18n-html="shows.buyPresens">Biljett hos Presens Impro<span class="visually-hidden"> (öppnas i ny flik)</span></a>
-      </li>
-      <li class="show-item show-item--past" data-show-date="2026-10-17">
-        <time class="show-date" datetime="2026-10-17T20:00">17 okt 2026</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Slams Fiction med Grannskapet</span>
-            <img class="guest-photo" src="assets/guests/grannskapet.jpg" alt="" width="480" height="480" loading="lazy">
-          </span>
-          <span class="show-meta">lör 20:00 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="btn btn-ghost" href="https://presensimpro.culmas.io/show/zUeD4YuByn4zZOW4qAVI/?from=component-api" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>
-      </li>
-      <li class="show-item show-item--past" data-show-date="2026-11-07">
-        <time class="show-date" datetime="2026-11-07T20:00">7 nov 2026</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Slams Fiction med Nattåget</span>
-            <img class="guest-photo" src="assets/guests/nattaget.jpg" alt="" width="480" height="480" loading="lazy">
-          </span>
-          <span class="show-meta">lör 20:00 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="btn btn-ghost" href="https://presensimpro.culmas.io/show/GNqfvDOK5xXIyrjXRh2C?from=component-api" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>
-      </li>
-      <li class="show-item show-item--guest show-item--past" data-show-date="2026-11-20">
-        <time class="show-date" datetime="2026-11-20T20:00">20 nov 2026</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Klubb Kransen</span>
-            <span class="show-tag" data-i18n="shows.guestTag">Gästspel</span>
-          </span>
-          <span class="show-meta">fre 20:00 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="show-link" href="https://presensimpro.culmas.io/show/JRWmR4Ld0JbqAVb38WCA?from=component-api" target="_blank" rel="noopener" data-i18n-html="shows.buyPresens">Biljett hos Presens Impro<span class="visually-hidden"> (öppnas i ny flik)</span></a>
-      </li>
-      <li class="show-item show-item--past" data-show-date="2026-12-04">
-        <time class="show-date" datetime="2026-12-04T20:00">4 dec 2026</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Slams Fiction med Knut</span>
-            <img class="guest-photo" src="assets/guests/knut.jpg" alt="" width="480" height="480" loading="lazy">
-          </span>
-          <span class="show-meta">fre 20:00 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="btn btn-ghost" href="https://presensimpro.culmas.io/show/n9zRh0LffVP0pTYttFol?from=component-api" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>
-      </li>
-      <li class="show-item show-item--past" data-show-date="2026-12-12">
-        <time class="show-date" datetime="2026-12-12T20:00">12 dec 2026</time>
-        <div class="show-info">
-          <span class="show-name">Slams Fiction med Dramatiska</span>
-          <span class="show-meta">lör 20:00 · Midsommarkransen · 150 kr</span>
-        </div>
-        <a class="btn btn-ghost" href="https://presensimpro.culmas.io/show/7crplG17XjqZIeBvWVXH?from=component-api" target="_blank" rel="noopener" data-i18n="shows.buy">Biljett</a>
-      </li>
-      <li class="show-item show-item--guest show-item--past" data-show-date="2026-12-19">
-        <time class="show-date" datetime="2026-12-19T19:00">19 dec 2026</time>
-        <div class="show-info">
-          <span class="show-name-row">
-            <span class="show-name">Salongen</span>
-            <span class="show-tag" data-i18n="shows.guestTag">Gästspel</span>
-          </span>
-          <span class="show-meta">lör 19:00 · Södermalm · 150 kr</span>
-        </div>
-        <a class="show-link" href="https://improvisationsteater.se/utbud/salongen-varen-2026-pa-sondagar-kl-18/" target="_blank" rel="noopener" data-i18n-html="shows.buyGuest">Biljett hos Improvisationsteatern<span class="visually-hidden"> (öppnas i ny flik)</span></a>
-      </li>
-<!-- history:end -->
-      </ul>
-    </details>
-  </section>
-
-  <section id="fiction" class="fiction" aria-labelledby="fiction-heading">
-    <div class="fiction-teaser">
-
-      <div class="teaser-tv-wrap">
-        <div class="teaser-tv">
-          <div class="teaser-tv-screen">
-            <span class="teaser-tv-scanlines" aria-hidden="true"></span>
-            <span class="teaser-tv-ch" aria-hidden="true">CH 04</span>
-            <span class="teaser-tv-live" aria-hidden="true"><span class="teaser-tv-live-dot"></span>LIVE</span>
-            <h2 id="fiction-heading" class="teaser-tv-title" data-i18n="fiction.title">Slams Fiction</h2>
-          </div>
-        </div>
-        <div class="teaser-channel-strip">
-          <span>01 SÅPA</span>
-          <span>02 BLOOPERS</span>
-          <span>03 FILM</span>
-          <span class="teaser-channel-current">04 ▶▶</span>
-        </div>
-      </div>
-
-      <div class="fiction-teaser-copy">
-        <p class="teaser-kicker" data-i18n="fiction.kicker">en tv-kväll som aldrig sänts</p>
-        <p data-i18n="fiction.p1">Tänk dig en helt vanlig tv-kväll i soffan – fast inget är skrivet i förväg. Vi zappar mellan såpa, film, bloopers och andra tv-genrer, där allt improviseras fram på plats utifrån publikens förslag.</p>
-        <p data-i18n="fiction.p2">Ingen föreställning blir den andra lik – och det går aldrig i repris.</p>
-
-        <hr class="teaser-rule">
-
-        <dl class="teaser-facts">
-          <div>
-            <dt data-i18n="fiction.lTime">Tid</dt>
-            <dd>19:30</dd>
-          </div>
-          <div>
-            <dt data-i18n="fiction.lPrice">Pris</dt>
-            <dd data-i18n="fiction.vPrice">150 kr</dd>
-          </div>
-          <div class="teaser-fact-place">
-            <dt data-i18n="fiction.lPlace">Plats</dt>
-            <dd>Midsommarkransen</dd>
-          </div>
-          <div>
-            <dt data-i18n="fiction.lLength">Längd</dt>
-            <dd data-i18n="fiction.vLength">Ca 2 timmar</dd>
-          </div>
-          <div>
-            <dt data-i18n="fiction.lGuest">Gäst</dt>
-            <dd data-i18n="fiction.vGuest">Varje kväll</dd>
-          </div>
-        </dl>
-
-        <hr class="teaser-rule">
-
-        <div class="teaser-actions">
-          <a class="btn teaser-btn teaser-btn-primary" href="https://presensimpro.se/forestallningar/?#kransenshower" target="_blank" rel="noopener" data-i18n="fiction.cta">Köp biljett</a>
-          <a class="btn teaser-btn teaser-btn-ghost" href="slams-fiction/" data-i18n="fic.readMore">Läs mer om Slams Fiction</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="rost" class="quote-section" aria-labelledby="quote-heading">
-    <h2 id="quote-heading" class="visually-hidden" data-i18n="quote.heading">Vad publiken säger</h2>
-    <figure class="quote-card">
-      <div class="quote-aside">
-        <span class="quote-mark" aria-hidden="true">”</span>
-        <figcaption class="quote-by">
-          <span class="quote-name" id="quote-name">Aurora</span>
-          <span class="quote-age" id="quote-age">14 år</span>
-        </figcaption>
-      </div>
-      <blockquote id="quote-text">
-        <p>Slams är det roligaste jag vet, för trots att de som spelar är vuxna tycker även barn att det är kul! Jag älskar hur ni kan ta ett enda ord och göra en hel fantastisk show – och hur ni kan dra ut ett skämt så att det dyker upp igen flera scener senare. Det är så sjukt roligt!</p>
-      </blockquote>
-    </figure>
-  </section>
-
-  <section id="ensemble" class="ensemble" aria-labelledby="ensemble-heading">
-    <h2 id="ensemble-heading" data-i18n="ens.title">Sju personer, oändligt många karaktärer</h2>
-    <p class="section-lead" data-i18n="ens.lead">Vi kan inte lova vilka vi är på scenen. Men det här är vad som brukar hända.</p>
-
-    <ul class="ensemble-grid">
-      <li class="member" data-member="Madeleine" data-alt="b" style="--member-color:#E8A22B">
-        <figure>
-          <div class="photo-stack">
-            <img src="assets/portraits/madeleine-1.jpg" alt="Madeleine" class="photo photo-a"
-                 width="700" height="933" loading="lazy" decoding="async">
-            <img src="assets/portraits/madeleine-2.jpg" alt="" class="photo photo-b" aria-hidden="true"
-                 width="700" height="933" loading="lazy" decoding="async">
-            <img src="assets/portraits/madeleine-3.jpg" alt="" class="photo photo-c" aria-hidden="true"
-                 width="700" height="933" loading="lazy" decoding="async">
-          </div>
-          <figcaption>
-            <span class="member-name">Madeleine</span>
-            <span class="member-role">Hittar på abstrakta roller — typ en kexchoklad i en varuautomat på tunnelbanan.</span>
-          </figcaption>
-        </figure>
-      </li>
-      <li class="member" data-member="Bastian" data-alt="b" style="--member-color:#5BC4B4">
-        <figure>
-          <div class="photo-stack">
-            <img src="assets/portraits/bastian-1.jpg" alt="Bastian" class="photo photo-a"
-                 width="700" height="933" loading="lazy" decoding="async">
-            <img src="assets/portraits/bastian-2.jpg" alt="" class="photo photo-b" aria-hidden="true"
-                 width="700" height="933" loading="lazy" decoding="async">
-            <img src="assets/portraits/bastian-3.jpg" alt="" class="photo photo-c" aria-hidden="true"
-                 width="700" height="933" loading="lazy" decoding="async">
-          </div>
-          <figcaption>
-            <span class="member-name">Bastian</span>
-            <span class="member-role">Stark karaktär som helst tar sig ut på rymdäventyr.</span>
-          </figcaption>
-        </figure>
-      </li>
-      <li class="member" data-member="Sara" data-alt="b" style="--member-color:#E66874">
-        <figure>
-          <div class="photo-stack">
-            <img src="assets/portraits/sara-1.jpg" alt="Sara" class="photo photo-a"
-                 width="700" height="933" loading="lazy" decoding="async">
-            <img src="assets/portraits/sara-2.jpg" alt="" class="photo photo-b" aria-hidden="true"
-                 width="700" height="933" loading="lazy" decoding="async">
-          </div>
-          <figcaption>
-            <span class="member-name">Sara</span>
-            <span class="member-role">Den onda primadonnan. Utan förvarning.</span>
-          </figcaption>
-        </figure>
-      </li>
-      <li class="member" data-member="Kim" data-alt="b" style="--member-color:#7FA6E8">
-        <figure>
-          <div class="photo-stack">
-            <img src="assets/portraits/kim-1.jpg" alt="Kim" class="photo photo-a"
-                 width="700" height="933" loading="lazy" decoding="async">
-            <img src="assets/portraits/kim-2.jpg" alt="" class="photo photo-b" aria-hidden="true"
-                 width="700" height="933" loading="lazy" decoding="async">
-          </div>
-          <figcaption>
-            <span class="member-name">Kim</span>
-            <span class="member-role">Tar alla under sina vingar och drar historien framåt.</span>
-          </figcaption>
-        </figure>
-      </li>
-      <li class="member" data-member="Johanna" data-alt="b" style="--member-color:#F2B7A4">
-        <figure>
-          <div class="photo-stack">
-            <img src="assets/portraits/johanna-1.jpg" alt="Johanna" class="photo photo-a"
-                 width="700" height="933" loading="lazy" decoding="async">
-            <img src="assets/portraits/johanna-2.jpg" alt="" class="photo photo-b" aria-hidden="true"
-                 width="700" height="933" loading="lazy" decoding="async">
-          </div>
-          <figcaption>
-            <span class="member-name">Johanna</span>
-            <span class="member-role">Hittar en helt ny tvist som ingen annan tänkt på.</span>
-          </figcaption>
-        </figure>
-      </li>
-      <li class="member" data-member="Louise" data-alt="b" style="--member-color:#BFA0E0">
-        <figure>
-          <div class="photo-stack">
-            <img src="assets/portraits/louise-1.jpg" alt="Louise" class="photo photo-a"
-                 width="700" height="933" loading="lazy" decoding="async">
-            <img src="assets/portraits/louise-2.jpg" alt="" class="photo photo-b" aria-hidden="true"
-                 width="700" height="933" loading="lazy" decoding="async">
-            <img src="assets/portraits/louise-3.jpg" alt="" class="photo photo-c" aria-hidden="true"
-                 width="700" height="933" loading="lazy" decoding="async">
-          </div>
-          <figcaption>
-            <span class="member-name">Louise</span>
-            <span class="member-role">Den gamla tanten i parken som också råkar råna banker.</span>
-          </figcaption>
-        </figure>
-      </li>
-      <li class="member" data-member="Ville" data-alt="b" style="--member-color:#A8C86A">
-        <figure>
-          <div class="photo-stack">
-            <img src="assets/portraits/ville-1.jpg" alt="Ville" class="photo photo-a"
-                 width="700" height="933" loading="lazy" decoding="async">
-            <img src="assets/portraits/ville-2.jpg" alt="" class="photo photo-b" aria-hidden="true"
-                 width="700" height="933" loading="lazy" decoding="async">
-          </div>
-          <figcaption>
-            <span class="member-name">Ville</span>
-            <span class="member-role">Den ökända banditen som kommer tillbaka till saloonen.</span>
-          </figcaption>
-        </figure>
-      </li>
-    </ul>
-  </section>
-
-  <section id="impro" class="impro" aria-labelledby="impro-heading">
-    <div class="impro-grid">
-      <div class="impro-text">
-        <h2 id="impro-heading" data-i18n="impro.title">Vad är impro comedy?</h2>
-        <p data-i18n="impro.p1">Ingenting är bestämt i förväg. Vi frågar publiken om inspiration — det kan vara ett ord, en plats, ett minne eller något helt annat — och sen spelar vi upp det direkt, utan skyddsnät.</p>
-        <p data-i18n="impro.p2">Vad vi gör är olika varje föreställning. Det vi vet är att vi hittar det roliga och förstärker det. Och när något går fel på scenen — då blir det oftast som roligast.</p>
-        <p class="eyebrow" data-i18n="impro.formatsLabel">Format vi bland annat har spelat</p>
-        <ul class="format-tags">
-          <li style="--tag-color:#E8A22B">La Ronde</li>
-          <li style="--tag-color:#5BC4B4">Harold</li>
-          <li style="--tag-color:#E66874">Cat's Cradle</li>
-          <li style="--tag-color:#7FA6E8">Invokando</li>
-          <li style="--tag-color:#F2B7A4">The Maker</li>
-          <li style="--tag-color:#BFA0E0">Armando</li>
-          <li style="--tag-color:#A8C86A">Macro scene</li>
-          <li style="--tag-color:#E8A22B">Mono scene</li>
-          <li style="--tag-color:#5BC4B4">Looper</li>
-        </ul>
-      </div>
-
-      <aside class="generator-card" aria-labelledby="generator-heading">
-        <p class="kicker" data-i18n="gen.kicker">Prova själv</p>
-        <h3 id="generator-heading" data-i18n="gen.title">Slumpa fram en scen</h3>
-        <dl class="generator-fields">
-          <div class="generator-field">
-            <dt data-i18n="gen.l1">Plats</dt>
-            <dd id="sugg-a">En tvättstuga kl 03:00</dd>
-          </div>
-          <div class="generator-field">
-            <dt data-i18n="gen.l2">Relation</dt>
-            <dd id="sugg-b">Två syskon som inte pratat på tolv år</dd>
-          </div>
-          <div class="generator-field">
-            <dt data-i18n="gen.l3">Och plötsligt</dt>
-            <dd id="sugg-c">dyker en kexchoklad upp</dd>
-          </div>
-        </dl>
-        <button type="button" id="roll-btn" class="btn btn-primary btn-full" data-i18n="gen.btn">Slumpa fram ett nytt förslag</button>
-        <p class="generator-note" data-i18n="gen.note">Just den här scenen har vi aldrig spelat. Ta med förslaget till showen.</p>
-      </aside>
-    </div>
-  </section>
-
-  <section id="faq" class="faq" aria-labelledby="faq-heading">
-    <div class="section-head">
-      <h2 id="faq-heading" data-i18n="faq.title">Frågor och svar</h2>
-      <p data-i18n="faq.lead">Det ni brukar undra innan ni kommer. Och nej — du behöver inte upp på scenen.</p>
-    </div>
-
-    <ul class="faq-list">
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q1">Vad är Slams?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a1">Slams är en improgrupp med sju improvisatörer som spelar improviserad komedi i Midsommarkransen i Stockholm. Vi är en del av <a href="https://presensimpro.se/" target="_blank" rel="noopener">Presens Impro</a>. Ingenting i showen är skrivet i förväg — allt byggs på förslag från publiken.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q2">Vad är improviserad komedi?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a2">Improviserad komedi, eller impro, är komedi som skapas i samma stund som den spelas. Det finns inget manus och ingen repetition. Vi ber publiken om ett ord, en plats eller ett minne och spelar upp scenerna direkt utifrån det.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q3">Är det samma show varje gång?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a3">Nej, aldrig. Varje föreställning är helt ny och spelas bara en enda gång — vi gör inga repriser. Du kan se Slams hur många gånger som helst och aldrig se samma scen två gånger. Vi använder etablerade improformat som Harold, La Ronde och Armando, men innehållet är nytt varje kväll.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q4">Måste jag vara med på scenen?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a4">Nej. Publiken är aldrig med i showen — du sitter tryggt kvar på din plats hela kvällen. Vi ber om förslag från publiken, men det är helt frivilligt att ropa ut något. Det är er improgaranti: vi spelar utifrån era förslag, inte något vi förberett i förväg. Vill du själv stå på scen finns det improkurser hos <a href="https://presensimpro.se/" target="_blank" rel="noopener">Presens Impro</a>.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q5">Vilket språk spelas showerna på?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a5">Slams spelar på svenska. Ibland gör vi gästspel på engelska, och då står det tydligt i informationen om just den showen.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q6">Finns det någon åldersgräns?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a6">Det finns ingen åldersgräns, men humorn är vuxen. Eftersom ingenting är bestämt i förväg vet inte ens vi vart en scen tar vägen, så innehållet kan bli oväntat. Våra shower ses alltid på egen risk.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q7">Var ligger lokalen?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a7">Vi spelar i Presens improkällare på Tegelbruksvägen 28, 126 34 Hägersten — ett stenkast från Midsommarkransens tunnelbanestation i södra Stockholm. Det finns toalett i lokalen.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q8">När börjar Slams Fiction?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a8">Slams Fiction börjar klockan 19:30 och dörrarna öppnar 19:00. Gästspel kan ha andra starttider — det står i informationen om just den showen. Kommande datum hittar du under <a href="#shows">Kommande shower</a> här på sidan.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q9">Hur lång är föreställningen?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a9">Ungefär två timmar inklusive paus. Showen börjar 19:30.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q10">Vad kostar en biljett och var köper jag den?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a10">En biljett kostar 150 kronor och säljs i förköp via <a href="https://presensimpro.se/" target="_blank" rel="noopener">Presens Impro</a>.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q11">Kan jag köpa biljett i dörren?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a11">Ja, det går bra att köpa biljett i dörren så länge showen inte är slutsåld. Dörrarna öppnar 19:00. Vill du vara säker på en plats är förköp tryggast.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q12">Finns det mat och dryck i lokalen?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a12">Det finns gott att dricka och något litet att snacka på, men kom inte hungrig — impro är bäst på full mage. Ät innan och ta ett glas hos oss.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q13">Är platserna numrerade — var ska jag sitta?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a13">Platserna är onumrerade, så det är först till kvarn. Vårt tips: var osvensk och sätt dig långt fram. Det är de bästa platserna, och nej — du hamnar inte på scen. Publiken är aldrig med i showen.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q14">Spelar ni på andra scener och festivaler?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a14">Det gör vi gärna! Kommande gästspel dyker upp här under <a href="#shows">Kommande shower</a>. Har du en scen eller festival där du vill att Slams ska vara med? Mejla oss på <a href="mailto:slamsimpro@gmail.com">slamsimpro@gmail.com</a> — vi berättar mer.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q15">Hur kommer jag igång med impro själv?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a15">Vill du prova impro själv går du en kurs hos <a href="https://presensimpro.se/" target="_blank" rel="noopener">Presens Impro</a>, som Slams är en del av. Slams shower är till för att upplevas från publikplats — vi tar aldrig upp någon ur publiken på scenen.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details class="faq-item">
-          <summary>
-            <span class="faq-q" data-i18n="faq.q16">Jag vill gästspela på er show — hur gör jag?</span>
-            <span class="faq-marker" aria-hidden="true"></span>
-          </summary>
-          <div class="faq-a">
-            <p data-i18n-html="faq.a16">Vad kul! Mejla oss på <a href="mailto:slamsimpro@gmail.com">slamsimpro@gmail.com</a> och berätta om er grupp — vilka ni är, vad ni spelar för slags impro och vad ni helst gör på scen.</p>
-          </div>
-        </details>
-      </li>
-    </ul>
-
-    <p class="faq-note" data-i18n-html="faq.note">Hittar du inte svaret? Mejla <a href="mailto:slamsimpro@gmail.com">slamsimpro@gmail.com</a> — vi svarar gärna.</p>
-  </section>
-
-  <section id="hire" class="hire" aria-labelledby="hire-heading">
-    <div class="hire-panel">
-      <!-- Genväg till showintrot. Märket ska inte skylta med att det går att
-           klicka på, så det behåller sin cursor: default och sin vanliga
-           hover, och ligger utanför tabbordningen. -->
-      <a href="intro.html" class="burst-button burst" aria-hidden="true" tabindex="-1">
-        <span class="burst-dots" aria-hidden="true"></span>
-        <span class="burst-shape burst-shape-dark" aria-hidden="true"></span>
-        <span class="burst-shape burst-shape-fill bom-fill" aria-hidden="true"></span>
-        <span class="burst-text">BOM!</span>
+<main id="main">
+<section class="section "><h2 data-en="Spring dates">Vårens datum</h2><div class="cards">
+      <!-- cards:start -->
+      <a class="card" href="https://presensimpro.culmas.io/show/x0K0hO0UjRgzaJFJ1WqR?from=component-api" target="_blank" rel="noopener" data-start="1800642600000">
+        <img src="assets/guests/lilla-improteatern.jpg" alt="Gäst: Lilla Improteatern" width="480" height="480" loading="lazy">
+        <span class="day">22</span>
+        <span class="month" data-en="January">januari</span>
+        <span class="what" data-en="with Lilla Improteatern">med Lilla Improteatern</span>
+        <span class="go" data-en="Tickets →">Biljett →</span>
       </a>
-      <h2 id="hire-heading" data-i18n="hire.title">Anlita oss</h2>
-      <div class="hire-grid">
-        <div class="hire-text">
-          <p data-i18n="hire.p1">Vill du anlita oss? Hör av dig med datum och sammanhang.</p>
-          <p class="mail-line"><span data-i18n="hire.mailLabel">Eller mejla oss direkt:</span> <a href="mailto:slamsimpro@gmail.com">slamsimpro@gmail.com</a></p>
-          <img src="assets/hero-grupp.jpg" width="760" height="570" class="hire-photo"
-               alt="Slams sju improvisatörer samlade runt en björkstam"
-               data-i18n-alt="hire.photoAlt" loading="lazy" decoding="async">
-        </div>
-
-        <form id="hire-form" class="hire-form" aria-label="Bokningsförfrågan">
-          <div class="field">
-            <label for="field-name" data-i18n="form.name">Namn</label>
-            <input id="field-name" name="name" type="text" required autocomplete="name">
-          </div>
-          <div class="field">
-            <label for="field-email" data-i18n="form.email">Mejl</label>
-            <input id="field-email" name="email" type="email" required autocomplete="email">
-          </div>
-          <div class="field">
-            <label for="field-occasion" data-i18n="form.occasion">Vad är det för tillfälle?</label>
-            <input id="field-occasion" name="occasion" type="text">
-          </div>
-          <div class="field">
-            <label for="field-message" data-i18n="form.message">Berätta mer</label>
-            <textarea id="field-message" name="message" rows="3"></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full" data-i18n="form.send">Skicka förfrågan</button>
-          <p class="form-note" data-i18n="form.note">Öppnar din mejlklient med allt ifyllt till slamsimpro@gmail.com.</p>
-        </form>
-      </div>
-    </div>
-  </section>
-
+      <a class="card" href="https://presensimpro.culmas.io/show/yfuuZhJhTXYU2HzA4IUM?from=component-api" target="_blank" rel="noopener" data-start="1803061800000">
+        <img src="assets/guests/kottet.jpg" alt="Gäst: Köttet" width="480" height="480" loading="lazy">
+        <span class="day">19</span>
+        <span class="month" data-en="February">februari</span>
+        <span class="what" data-en="with Köttet">med Köttet</span>
+        <span class="go" data-en="Tickets →">Biljett →</span>
+      </a>
+      <a class="card" href="https://presensimpro.culmas.io/show/eLLr2tMaNBFKeaCe3cNG?from=component-api" target="_blank" rel="noopener" data-start="1804876200000">
+        <img src="assets/guests/erik-och-my.jpg" alt="Gäst: Erik och My" width="480" height="480" loading="lazy">
+        <span class="day">12</span>
+        <span class="month" data-en="March">mars</span>
+        <span class="what" data-en="with Erik and My">med Erik och My</span>
+        <span class="go" data-en="Tickets →">Biljett →</span>
+      </a>
+      <a class="card" href="https://presensimpro.culmas.io/show/QsJmtdr7KVJfMcChvT34?from=component-api" target="_blank" rel="noopener" data-start="1807896600000">
+        <span class="tba" data-en="Guest announced soon">Gästen avslöjas snart</span>
+        <span class="day">16</span>
+        <span class="month" data-en="April">april</span>
+        <span class="what" data-en="with a guest">med gäst</span>
+        <span class="go" data-en="Tickets →">Biljett →</span>
+      </a>
+      <a class="card" href="https://presensimpro.culmas.io/show/czvSubQDq5uZ5cbqPdkV?from=component-api" target="_blank" rel="noopener" data-start="1810920600000">
+        <span class="tba" data-en="Guest announced soon">Gästen avslöjas snart</span>
+        <span class="day">21</span>
+        <span class="month" data-en="May">maj</span>
+        <span class="what" data-en="with a guest">med gäst</span>
+        <span class="go" data-en="Tickets →">Biljett →</span>
+      </a>
+<!-- cards:end -->
+    </div><p data-en="Slams Fiction in Midsommarkransen. Starts 19.30, doors open 19.00, 150 SEK. &lt;a href=&quot;shower/&quot;&gt;All shows&lt;/a&gt;">Slams Fiction i Midsommarkransen. Start 19.30, dörrarna öppnar 19.00, 150 kr. <a href="shower/">Alla shower</a></p></section><section class="split"><img src="assets/web/bild-008.jpg" alt="Scenbild från en Slams-kväll" data-en-alt="A scene from a Slams night" width="1600" height="999" loading="lazy"><div class="split-body"><h2>Slams Fiction</h2><p data-en="A TV night on the sofa, only on stage and without a script. We zap between soap, film and bloopers and make it all up while it airs, from your suggestions.">En tv-kväll i soffan, fast på scen och utan manus. Vi zappar mellan såpa, film och bloopers och hittar på allt medan det sänds, utifrån era förslag.</p><a class="btn btn-ghost" href="slams-fiction/" data-en="How a night works">Så går en kväll till</a></div></section><section class="split split-rev split-full"><img src="assets/web/bild-013.jpg" alt="Scenbild från en Slams-kväll" data-en-alt="A scene from a Slams night" width="1254" height="1254" loading="lazy"><div class="split-body"><h2 data-en="The ensemble">Ensemblen</h2><p data-en="Seven people and endlessly many characters. Who you&#x27;ll see as whom, we don&#x27;t know until it happens.">Sju personer och oändligt många karaktärer. Vem du får se som vem vet vi inte förrän det händer.</p><a class="btn btn-ghost" href="ensemblen/" data-en="Meet the ensemble">Möt ensemblen</a></div></section><section class="section quote"><blockquote><p data-en="”My jaw ached afterwards from laughing so much! Incredibly impressive how they can create such fantastic stories and characters right there on stage!”">”Jag hade ont i käken efteråt, efter att ha skrattat så mycket! Otroligt imponerande hur de kan skapa så fantastiska historier och karaktärer direkt på scenen!”</p><footer data-en="Andreas, audience member">Andreas, ur publiken</footer></blockquote></section><div class="carousel"><div class="band" style="animation-duration:45s"><img src="assets/web/bild-024.jpg" alt="Scenbild från en Slams-kväll" data-en-alt="A scene from a Slams night" width="1538" height="1600" loading="lazy"><img src="assets/web/bild-055.jpg" alt="Scenbild från en Slams-kväll" data-en-alt="A scene from a Slams night" width="1600" height="1467" loading="lazy"><img src="assets/web/bild-058.jpg" alt="Scenbild från en Slams-kväll" data-en-alt="A scene from a Slams night" width="1600" height="1200" loading="lazy"><img src="assets/web/bild-018.jpg" alt="Scenbild från en Slams-kväll" data-en-alt="A scene from a Slams night" width="1480" height="1600" loading="lazy"><img src="assets/web/bild-024.jpg" alt="" aria-hidden="true" width="1538" height="1600" loading="lazy"><img src="assets/web/bild-055.jpg" alt="" aria-hidden="true" width="1600" height="1467" loading="lazy"><img src="assets/web/bild-058.jpg" alt="" aria-hidden="true" width="1600" height="1200" loading="lazy"><img src="assets/web/bild-018.jpg" alt="" aria-hidden="true" width="1480" height="1600" loading="lazy"></div></div><section class="section center"><h2 data-en="Book us!">Boka oss!</h2><p data-en="We play at parties, conferences and festivals. Tell us when and where.">Vi spelar på fester, konferenser och festivaler. Berätta när och var.</p><a class="btn" href="anlita-oss/" data-en="Hire us">Anlita oss</a></section>
 </main>
-
-<footer class="site-footer">
-  <div class="footer-top">
-    <div class="footer-logos">
-      <span class="footer-logo-frame">
-        <img src="assets/slams-logo-inline.png" alt="Slams Impro" class="footer-logo">
-      </span>
-      <a class="footer-presens-logo" href="https://presensimpro.se/" target="_blank" rel="noopener">
-        <img src="assets/Logo-presens-square.png" width="854" height="854" alt="Presens Impro" loading="lazy" decoding="async">
-      </a>
-    </div>
-    <ul class="contact-links">
-      <li><a class="btn btn-ghost" href="mailto:slamsimpro@gmail.com">slamsimpro@gmail.com</a></li>
-      <li><a class="btn btn-ghost" href="https://instagram.com/slamsimpro" target="_blank" rel="noopener">@slamsimpro</a></li>
-      <li><a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61593243930379" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a class="btn btn-ghost" href="https://presensimpro.se/" target="_blank" rel="noopener">presensimpro.se</a></li>
-      <li><a class="btn btn-ghost" href="https://instagram.com/presensimpro" target="_blank" rel="noopener">@presensimpro</a></li>
-    </ul>
-  </div>
-  <div class="footer-bottom">
-    <p class="footer-presens" data-i18n="footer.presens">Slams är en del av Presens Impro.</p>
-  </div>
+<footer class="footer">
+  <div><a class="footer-brand" href="intro.html">Slams</a><p data-en="Part of &lt;a href=&quot;https://presensimpro.se/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Presens Impro&lt;/a&gt;">En del av <a href="https://presensimpro.se/" target="_blank" rel="noopener">Presens Impro</a></p></div>
+  <p data-en="Presens improv basement&lt;br&gt;Tegelbruksvägen 28, Hägersten">Presens improkällare<br>Tegelbruksvägen 28, Hägersten</p>
+  <p><a href="mailto:slamsimpro@gmail.com">slamsimpro@gmail.com</a><br><a href="https://instagram.com/slamsimpro" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/profile.php?id=61593243930379" target="_blank" rel="noopener">Facebook</a></p>
 </footer>
-
-<a class="to-top" id="to-top" href="#top">
-  <svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <path d="M12 20V5M12 5l-7 7M12 5l7 7" />
-  </svg>
-  <span data-i18n="nav.toTop">Till toppen</span>
-</a>
-
-<div id="egg-layer" class="egg-layer" aria-hidden="true"></div>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -767,7 +90,11 @@
   "image": "https://slamsimpro.se/assets/hero-slams.jpg",
   "description": "Slams är sju improvisatörer som spelar improviserad komedi i Midsommarkransen i Stockholm. Ingenting är skrivet i förväg — varje föreställning byggs på publikens förslag och spelas bara en gång.",
   "email": "slamsimpro@gmail.com",
-  "genre": ["Improviserad komedi", "Improvisationsteater", "Komedi"],
+  "genre": [
+    "Improviserad komedi",
+    "Improvisationsteater",
+    "Komedi"
+  ],
   "inLanguage": "sv",
   "location": {
     "@type": "Place",
@@ -781,7 +108,10 @@
       "addressCountry": "SE"
     }
   },
-  "areaServed": { "@type": "City", "name": "Stockholm" },
+  "areaServed": {
+    "@type": "City",
+    "name": "Stockholm"
+  },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Tegelbruksvägen 28",
@@ -800,107 +130,37 @@
     "https://presensimpro.se/"
   ],
   "member": [
-    { "@type": "Person", "name": "Madeleine" },
-    { "@type": "Person", "name": "Bastian" },
-    { "@type": "Person", "name": "Sara" },
-    { "@type": "Person", "name": "Kim" },
-    { "@type": "Person", "name": "Johanna" },
-    { "@type": "Person", "name": "Louise" },
-    { "@type": "Person", "name": "Ville" }
-  ]
-}
-</script>
-
-<script type="application/ld+json" id="faq-schema">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "sv",
-  "mainEntity": [
     {
-      "@type": "Question",
-      "name": "Vad är Slams?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Slams är en improgrupp med sju improvisatörer som spelar improviserad komedi i Midsommarkransen i Stockholm. Vi är en del av Presens Impro. Ingenting i showen är skrivet i förväg — allt byggs på förslag från publiken." }
+      "@type": "Person",
+      "name": "Madeleine"
     },
     {
-      "@type": "Question",
-      "name": "Vad är improviserad komedi?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Improviserad komedi, eller impro, är komedi som skapas i samma stund som den spelas. Det finns inget manus och ingen repetition. Vi ber publiken om ett ord, en plats eller ett minne och spelar upp scenerna direkt utifrån det." }
+      "@type": "Person",
+      "name": "Bastian"
     },
     {
-      "@type": "Question",
-      "name": "Är det samma show varje gång?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nej, aldrig. Varje föreställning är helt ny och spelas bara en enda gång — vi gör inga repriser. Du kan se Slams hur många gånger som helst och aldrig se samma scen två gånger. Vi använder etablerade improformat som Harold, La Ronde och Armando, men innehållet är nytt varje kväll." }
+      "@type": "Person",
+      "name": "Sara"
     },
     {
-      "@type": "Question",
-      "name": "Måste jag vara med på scenen?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Nej. Publiken är aldrig med i showen — du sitter tryggt kvar på din plats hela kvällen. Vi ber om förslag från publiken, men det är helt frivilligt att ropa ut något. Det är er improgaranti: vi spelar utifrån era förslag, inte något vi förberett i förväg. Vill du själv stå på scen finns det improkurser hos Presens Impro." }
+      "@type": "Person",
+      "name": "Kim"
     },
     {
-      "@type": "Question",
-      "name": "Vilket språk spelas showerna på?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Slams spelar på svenska. Ibland gör vi gästspel på engelska, och då står det tydligt i informationen om just den showen." }
+      "@type": "Person",
+      "name": "Johanna"
     },
     {
-      "@type": "Question",
-      "name": "Finns det någon åldersgräns?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Det finns ingen åldersgräns, men humorn är vuxen. Eftersom ingenting är bestämt i förväg vet inte ens vi vart en scen tar vägen, så innehållet kan bli oväntat. Våra shower ses alltid på egen risk." }
+      "@type": "Person",
+      "name": "Louise"
     },
     {
-      "@type": "Question",
-      "name": "Var ligger lokalen?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Vi spelar i Presens improkällare på Tegelbruksvägen 28, 126 34 Hägersten — ett stenkast från Midsommarkransens tunnelbanestation i södra Stockholm. Det finns toalett i lokalen." }
-    },
-    {
-      "@type": "Question",
-      "name": "När börjar Slams Fiction?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Slams Fiction börjar klockan 19:30 och dörrarna öppnar 19:00. Gästspel kan ha andra starttider — det står i informationen om just den showen. Kommande datum hittar du under Kommande shower här på sidan." }
-    },
-    {
-      "@type": "Question",
-      "name": "Hur lång är föreställningen?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ungefär två timmar inklusive paus. Showen börjar 19:30." }
-    },
-    {
-      "@type": "Question",
-      "name": "Vad kostar en biljett och var köper jag den?",
-      "acceptedAnswer": { "@type": "Answer", "text": "En biljett kostar 150 kronor och säljs i förköp via Presens Impro." }
-    },
-    {
-      "@type": "Question",
-      "name": "Kan jag köpa biljett i dörren?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Ja, det går bra att köpa biljett i dörren så länge showen inte är slutsåld. Dörrarna öppnar 19:00. Vill du vara säker på en plats är förköp tryggast." }
-    },
-    {
-      "@type": "Question",
-      "name": "Finns det mat och dryck i lokalen?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Det finns gott att dricka och något litet att snacka på, men kom inte hungrig — impro är bäst på full mage. Ät innan och ta ett glas hos oss." }
-    },
-    {
-      "@type": "Question",
-      "name": "Är platserna numrerade — var ska jag sitta?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Platserna är onumrerade, så det är först till kvarn. Vårt tips: var osvensk och sätt dig långt fram. Det är de bästa platserna, och nej — du hamnar inte på scen. Publiken är aldrig med i showen." }
-    },
-    {
-      "@type": "Question",
-      "name": "Spelar ni på andra scener och festivaler?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Det gör vi gärna! Kommande gästspel dyker upp här under Kommande shower. Har du en scen eller festival där du vill att Slams ska vara med? Mejla oss på slamsimpro@gmail.com — vi berättar mer." }
-    },
-    {
-      "@type": "Question",
-      "name": "Hur kommer jag igång med impro själv?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Vill du prova impro själv går du en kurs hos Presens Impro, som Slams är en del av. Slams shower är till för att upplevas från publikplats — vi tar aldrig upp någon ur publiken på scenen." }
-    },
-    {
-      "@type": "Question",
-      "name": "Jag vill gästspela på er show — hur gör jag?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Vad kul! Mejla oss på slamsimpro@gmail.com och berätta om er grupp — vilka ni är, vad ni spelar för slags impro och vad ni helst gör på scen." }
+      "@type": "Person",
+      "name": "Ville"
     }
   ]
 }
 </script>
-
 <!-- events:start -->
 <script type="application/ld+json" id="events-schema">
 {
@@ -950,7 +210,7 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "inLanguage": "sv",
-      "url": "https://slamsimpro.se/#shows",
+      "url": "https://slamsimpro.se/shower/",
       "image": "https://slamsimpro.se/assets/hero-slams.jpg",
       "description": "Slams gästspelar på Klubb Kransen i Presens improkällare i Midsommarkransen. Detta är inte en Slams Fiction-föreställning utan ett gästspel.",
       "location": {
@@ -1019,7 +279,7 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "inLanguage": "sv",
-      "url": "https://slamsimpro.se/#shows",
+      "url": "https://slamsimpro.se/shower/",
       "image": "https://slamsimpro.se/assets/hero-slams.jpg",
       "description": "Slams gästspelar på Klubb Kransen i Presens improkällare i Midsommarkransen. Detta är inte en Slams Fiction-föreställning utan ett gästspel.",
       "location": {
@@ -1124,7 +384,7 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "inLanguage": "sv",
-      "url": "https://slamsimpro.se/#shows",
+      "url": "https://slamsimpro.se/shower/",
       "image": "https://slamsimpro.se/assets/hero-slams.jpg",
       "description": "Slams gästspelar på Klubb Kransen i Presens improkällare i Midsommarkransen. Detta är inte en Slams Fiction-föreställning utan ett gästspel.",
       "location": {
@@ -1229,7 +489,7 @@
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "inLanguage": "sv",
-      "url": "https://slamsimpro.se/#shows",
+      "url": "https://slamsimpro.se/shower/",
       "image": "https://slamsimpro.se/assets/hero-slams.jpg",
       "description": "Slams gästspelar i Salongen på Södermalm i Stockholm. Detta är inte en Slams Fiction-föreställning utan ett gästspel hos Stockholms Improvisationsteater.",
       "location": {
@@ -1479,15 +739,6 @@
 }
 </script>
 <!-- events:end -->
-
-<div class="guest-lightbox" id="guest-lightbox" hidden>
-  <div class="guest-lightbox-frame">
-    <img id="guest-lightbox-img" src="" alt="">
-    <button type="button" class="guest-lightbox-close" id="guest-lightbox-close" data-i18n-aria="shows.closePhoto" aria-label="Stäng bild">×</button>
-  </div>
-</div>
-
-<script src="shows.js"></script>
-<script src="script.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
