@@ -11,7 +11,7 @@
         },
         fiction: {
           title: "Slams Fiction — improviserad komedi i Midsommarkransen",
-          description: "Slams Fiction är Slams egen show i Presens improkällare i Midsommarkransen — en tv-kväll, fast på scen, med såpa, bloopers, film och snabbspolning genom hela genrer. Inget manus, en ny gäst varje kväll, och en sändning som aldrig går i repris. Biljett 150 kr, start 20:00."
+          description: "Slams Fiction är Slams egen show i Presens improkällare i Midsommarkransen — en tv-kväll, fast på scen, med såpa, bloopers, film och snabbspolning genom hela genrer. Inget manus, en ny gäst varje kväll, och en sändning som aldrig går i repris. Biljett 150 kr, start 19:30."
         }
       },
       nav: { shows: "Shower", ensemble: "Ensemblen", impro: "Vad är impro?", faq: "Frågor & svar", hire: "Anlita oss", tickets: "Biljetter<span class='visually-hidden'> (öppnas i ny flik)</span>", toTop: "Till toppen" },
@@ -20,10 +20,11 @@
         cta: "Köp biljett",
         title: "Ingen vet vad som kommer hända. Inte vi heller.",
         lead: "<p>Vi bygger improviserad komedi från scratch, varje kväll, i en källare i Midsommarkransen – en av Stockholms mest oförutsägbara scener. Inget manus, ingen plan, bara publikens förslag som bränsle. Scener, karaktärer och världar som aldrig har funnits förut och aldrig kommer tillbaka.</p><p>Allt kan hända. Målet är bara att ni ska skratta hela vägen hem.</p>",
-        bannerAlt: "Slams sju improvisatörer står tätt ihop utomhus framför grönska"
+        bannerAlt: "Slams sju improvisatörer tätt ihop framför ett fönster med färgade ljusslingor"
       },
       shows: {
-        title: "Höstens shower",
+        title: "Vårens shower",
+        history: "Tidigare shower",
         buy: "Biljett",
         currency: "kr",
         soon: "Biljetter släpps senare",
@@ -62,7 +63,7 @@
         crumbHere: "Slams Fiction",
         title: "Slams Fiction — improviserad komedi i Midsommarkransen",
         heading: "Slams Fiction",
-        lead: "<p>Tänk dig en helt vanlig tv-kväll i soffan — fast ingen har sett avsnittet förut, för det finns inte. Vi zappar mellan såpa, bloopers, film och snabbspolning genom hela genrer, och håller ihop det till en kväll som är roligare än din egen tv-soffa.</p><p>Allt är påhittat på plats, inget är repeterat, och vi kör aldrig samma sändning två gånger. Biljett 150 kronor. Start 20:00, dörrarna öppnar 19:30, och vi håller på i ungefär två timmar med paus.</p>",
+        lead: "<p>Tänk dig en helt vanlig tv-kväll i soffan — fast ingen har sett avsnittet förut, för det finns inte. Vi zappar mellan såpa, bloopers, film och snabbspolning genom hela genrer, och håller ihop det till en kväll som är roligare än din egen tv-soffa.</p><p>Allt är påhittat på plats, inget är repeterat, och vi kör aldrig samma sändning två gånger. Biljett 150 kronor. Start 19:30, dörrarna öppnar 19:00, och vi håller på i ungefär två timmar med paus.</p>",
         ctaDates: "Se kommande datum",
         countdown: "Nästa Slams Fiction om",
 
@@ -73,9 +74,9 @@
         b1d: "Slams är en del av Presens Impro, och Slams Fiction spelas i deras improkällare i Midsommarkransen. Det är en liten lokal, vilket är hela poängen: ni sitter nära, ni hörs, och avståndet mellan scen och publik är ungefär tre meter.",
 
         h2: "Så går en kväll till",
-        b2a: "Dörrarna öppnar 19:30. Kom gärna i tid — det finns gott att dricka och något litet att snacka på, men ät middag innan. Impro är bäst på full mage.",
+        b2a: "Dörrarna öppnar 19:00. Kom gärna i tid — det finns gott att dricka och något litet att snacka på, men ät middag innan. Impro är bäst på full mage.",
         b2b: "Platserna är onumrerade, så det är först till kvarn. Vårt tips: var osvensk och sätt dig långt fram. Det är de bästa platserna, och nej, du hamnar inte på scen för det. Publiken är aldrig med i showen.",
-        b2c: "20:00 zappar vi igång. Någon av oss frågar publiken om ett förslag, någon ropar något, och sen är sändningen igång. Första halvan är ungefär fyrtiofem minuter — kanske en såpa som spårar ur, kanske bloopers från en tagning som aldrig filmades. Sen paus, där ni hinner fylla på glaset och rösta internt om vilken genre som var bäst. Efter pausen kör vi ett nytt program, ofta med en helt annan känsla och minst en snabbspolning genom några genrer vi inte hann med. Runt 22:00 är sändningen slut för i kväll.",
+        b2c: "19:30 zappar vi igång. Någon av oss frågar publiken om ett förslag, någon ropar något, och sen är sändningen igång. Första halvan är ungefär fyrtiofem minuter — kanske en såpa som spårar ur, kanske bloopers från en tagning som aldrig filmades. Sen paus, där ni hinner fylla på glaset och rösta internt om vilken genre som var bäst. Efter pausen kör vi ett nytt program, ofta med en helt annan känsla och minst en snabbspolning genom några genrer vi inte hann med. Runt 21:30 är sändningen slut för i kväll.",
         b2d: "Vad som händer däremellan kan vi inte lova. Vi har spelat hela kvällar i en tvättstuga klockan tre på natten, i en saloon i Norrland och på en rymdfärja med dålig wifi. Ibland går något fel på scenen — någon säger emot sig själv, en rekvisita som inte finns tappas bort, två av oss har byggt varsin version av samma rum. Då blir det oftast som roligast, och nej: det går aldrig i repris.",
 
         h3: "Gästen som ställer till det",
@@ -89,7 +90,7 @@
         b4c: "Det finns ingen åldersgräns, men humorn är vuxen. Eftersom ingenting är bestämt i förväg vet inte ens vi vart en scen tar vägen. Showerna spelas på svenska.",
 
         h5: "Kommande Slams Fiction",
-        b5: "Alla datum nedan spelas i Presens improkällare i Midsommarkransen. Passerade shower står kvar överstrukna — de kommer inte igen.",
+        b5: "Alla datum nedan spelas i Presens improkällare i Midsommarkransen. Shower som redan spelats hittar du under Tidigare shower.",
 
         h6: "Hitta hit",
         b6a: "Presens improkällare ligger på Tegelbruksvägen 28, 126 34 Hägersten — ett par minuters promenad från Midsommarkransens tunnelbanestation på röda linjen. Det är södra Stockholm, ungefär tio minuter från T-Centralen.",
@@ -128,13 +129,13 @@
         q7: "Var ligger lokalen?",
         a7: "Vi spelar i Presens improkällare på Tegelbruksvägen 28, 126 34 Hägersten — ett stenkast från Midsommarkransens tunnelbanestation i södra Stockholm. Det finns toalett i lokalen.",
         q8: "När börjar Slams Fiction?",
-        a8: "Slams Fiction börjar klockan 20:00 och dörrarna öppnar 19:30. Gästspel kan ha andra starttider — det står i informationen om just den showen. Kommande datum hittar du under <a href='#shows'>Kommande shower</a> här på sidan.",
+        a8: "Slams Fiction börjar klockan 19:30 och dörrarna öppnar 19:00. Gästspel kan ha andra starttider — det står i informationen om just den showen. Kommande datum hittar du under <a href='#shows'>Kommande shower</a> här på sidan.",
         q9: "Hur lång är föreställningen?",
-        a9: "Ungefär två timmar inklusive paus. Showen börjar 20:00.",
+        a9: "Ungefär två timmar inklusive paus. Showen börjar 19:30.",
         q10: "Vad kostar en biljett och var köper jag den?",
         a10: "En biljett kostar 150 kronor och säljs i förköp via <a href='https://presensimpro.se/' target='_blank' rel='noopener'>Presens Impro</a>.",
         q11: "Kan jag köpa biljett i dörren?",
-        a11: "Ja, det går bra att köpa biljett i dörren så länge showen inte är slutsåld. Dörrarna öppnar 19:30. Vill du vara säker på en plats är förköp tryggast.",
+        a11: "Ja, det går bra att köpa biljett i dörren så länge showen inte är slutsåld. Dörrarna öppnar 19:00. Vill du vara säker på en plats är förköp tryggast.",
         q12: "Finns det mat och dryck i lokalen?",
         a12: "Det finns gott att dricka och något litet att snacka på, men kom inte hungrig — impro är bäst på full mage. Ät innan och ta ett glas hos oss.",
         q13: "Är platserna numrerade — var ska jag sitta?",
@@ -167,7 +168,7 @@
         },
         fiction: {
           title: "Slams Fiction — improv comedy in Midsommarkransen",
-          description: "Slams Fiction is Slams' own show in the Presens improv basement in Midsommarkransen — a TV night, but on stage, with soap opera, bloopers, film and fast-forwarding through entire genres. No script, a new guest every night, and a broadcast that never reruns. Tickets 150 SEK, 8 PM."
+          description: "Slams Fiction is Slams' own show in the Presens improv basement in Midsommarkransen — a TV night, but on stage, with soap opera, bloopers, film and fast-forwarding through entire genres. No script, a new guest every night, and a broadcast that never reruns. Tickets 150 SEK, 7:30 PM."
         }
       },
       nav: { shows: "Shows", ensemble: "The ensemble", impro: "What is impro?", faq: "Q&A", hire: "Hire us", tickets: "Tickets<span class='visually-hidden'> (opens in a new tab)</span>", toTop: "Back to top" },
@@ -176,10 +177,11 @@
         cta: "Get tickets",
         title: "No one knows what's about to happen. Neither do we.",
         lead: "<p>We build improv comedy from scratch, every night, in a basement in Midsommarkransen – one of Stockholm's most unpredictable stages. No script, no plan, just the audience's suggestions as fuel. Scenes, characters and worlds that have never existed before and will never come back.</p><p>Anything can happen. Our only goal is for you to laugh all the way home.</p>",
-        bannerAlt: "The seven Slams improvisers standing close together outdoors in front of greenery"
+        bannerAlt: "The seven Slams improvisers huddled together in front of a window with coloured fairy lights"
       },
       shows: {
-        title: "This autumn's shows",
+        title: "This spring's shows",
+        history: "Past shows",
         buy: "Tickets",
         currency: "SEK",
         soon: "Tickets released later",
@@ -217,7 +219,7 @@
         crumbHere: "Slams Fiction",
         title: "Slams Fiction — improv comedy in Midsommarkransen",
         heading: "Slams Fiction",
-        lead: "<p>Picture an ordinary night on the couch in front of the TV — except nobody has seen this episode before, because it doesn't exist. We flip between soap opera, bloopers, film and fast-forwarding through entire genres, and hold it all together into an evening that's funnier than your own couch.</p><p>Everything is made up on the spot, nothing is rehearsed, and we never air the same broadcast twice. Tickets 150 SEK. We start at 8 PM, doors open at 7:30, and we run for about two hours with an interval.</p>",
+        lead: "<p>Picture an ordinary night on the couch in front of the TV — except nobody has seen this episode before, because it doesn't exist. We flip between soap opera, bloopers, film and fast-forwarding through entire genres, and hold it all together into an evening that's funnier than your own couch.</p><p>Everything is made up on the spot, nothing is rehearsed, and we never air the same broadcast twice. Tickets 150 SEK. We start at 7:30 PM, doors open at 7:30, and we run for about two hours with an interval.</p>",
         ctaDates: "See upcoming dates",
         countdown: "Next Slams Fiction in",
 
@@ -228,9 +230,9 @@
         b1d: "Slams is part of Presens Impro, and Slams Fiction is performed in their improv basement in Midsommarkransen. It's a small room, which is the whole point: you sit close, we can hear you, and the distance between stage and audience is about three metres.",
 
         h2: "How an evening works",
-        b2a: "Doors open at 7:30 PM. Come early if you can — there's plenty to drink and something small to nibble on, but eat dinner first. Improv is best on a full stomach.",
+        b2a: "Doors open at 7:00 PM. Come early if you can — there's plenty to drink and something small to nibble on, but eat dinner first. Improv is best on a full stomach.",
         b2b: "Seating is unnumbered, so it's first come, first served. Our tip: be un-Swedish and sit at the front. Those are the best seats, and no, it won't land you on stage. The audience is never part of the show.",
-        b2c: "We flip the switch at 8 PM. One of us asks the audience for a suggestion, somebody shouts something, and off we go. The first half runs about forty-five minutes — maybe a soap opera that spins off the rails, maybe bloopers from a take that never happened. Then an interval, where you can top up your glass and vote among yourselves for the best genre. After the break we run a new programme, often with a completely different energy and at least one fast-forward through a couple of genres we didn't get to. We finish around 10 PM.",
+        b2c: "We flip the switch at 7:30 PM. One of us asks the audience for a suggestion, somebody shouts something, and off we go. The first half runs about forty-five minutes — maybe a soap opera that spins off the rails, maybe bloopers from a take that never happened. Then an interval, where you can top up your glass and vote among yourselves for the best genre. After the break we run a new programme, often with a completely different energy and at least one fast-forward through a couple of genres we didn't get to. We finish around 9:30 PM.",
         b2d: "What happens in between, we can't promise. We've played whole evenings in a laundry room at three in the morning, in a saloon up north and on a space shuttle with bad wifi. Sometimes something goes wrong on stage — someone contradicts themselves, an imaginary prop gets lost, two of us have built different versions of the same room. That's usually when it gets funniest — and no, it never airs as a rerun.",
 
         h3: "The guest who throws us off",
@@ -244,7 +246,7 @@
         b4c: "There's no age limit, but the humour is adult. Since nothing is decided in advance, not even we know where a scene is heading. The shows are performed in Swedish.",
 
         h5: "Upcoming Slams Fiction",
-        b5: "Every date below is performed in the Presens improv basement in Midsommarkransen. Past shows stay on the list, struck through — they're not coming back.",
+        b5: "Every date below is performed in the Presens improv basement in Midsommarkransen. Shows that have already happened are listed under Past shows.",
 
         h6: "Getting here",
         b6a: "The Presens improv basement is at Tegelbruksvägen 28, 126 34 Hägersten — a couple of minutes' walk from Midsommarkransen metro station on the red line. That's southern Stockholm, about ten minutes from T-Centralen.",
@@ -283,13 +285,13 @@
         q7: "Where is the venue?",
         a7: "We play in Presens improkällare at Tegelbruksvägen 28, 126 34 Hägersten — a stone's throw from Midsommarkransen metro station in southern Stockholm. There are toilets in the venue.",
         q8: "When does Slams Fiction start?",
-        a8: "Slams Fiction starts at 20:00 and doors open at 19:30. Guest shows can have different start times — that is stated in the information for that specific show. You will find upcoming dates under <a href='#shows'>Upcoming shows</a> on this page.",
+        a8: "Slams Fiction starts at 19:30 and doors open at 19:00. Guest shows can have different start times — that is stated in the information for that specific show. You will find upcoming dates under <a href='#shows'>Upcoming shows</a> on this page.",
         q9: "How long is the show?",
-        a9: "About two hours including an intermission. The show starts at 20:00.",
+        a9: "About two hours including an intermission. The show starts at 19:30.",
         q10: "How much is a ticket and where do I buy it?",
         a10: "A ticket costs 150 SEK and is sold in advance through <a href='https://presensimpro.se/' target='_blank' rel='noopener'>Presens Impro</a>.",
         q11: "Can I buy a ticket at the door?",
-        a11: "Yes, you can buy a ticket at the door as long as the show is not sold out. Doors open at 19:30. If you want to be certain of a seat, buying in advance is safest.",
+        a11: "Yes, you can buy a ticket at the door as long as the show is not sold out. Doors open at 19:00. If you want to be certain of a seat, buying in advance is safest.",
         q12: "Is there food and drink at the venue?",
         a12: "There is plenty to drink and something small to snack on, but don't come hungry — impro is best on a full stomach. Eat before and have a drink with us.",
         q13: "Are the seats numbered — where should I sit?",
@@ -472,14 +474,24 @@
       const price = show.price ? ` · ${show.price} ${COPY[lang].shows.currency}` : "";
       const place = SHOWDATA.venueOf(show).label[lang];
 
-      setText(item, ".show-date", `${day} ${MONTHS[lang][month - 1]}`);
+      const isPast = SHOWDATA.startTime(show) < now;
+      // Historiken spänner över flera säsonger, så där skrivs året ut.
+      const year = isPast ? ` ${show.date.slice(0, 4)}` : "";
+      setText(item, ".show-date", `${day} ${MONTHS[lang][month - 1]}${year}`);
       setText(item, ".show-name", show[lang]);
       setText(item, ".show-meta", `${weekday} ${show.time} · ${place}${price}`);
 
-      // Once a show's start time is behind us it collapses to a struck-through
-      // name and date — see the .show-item--past rules in styles.css.
-      item.classList.toggle("show-item--past", SHOWDATA.startTime(show) < now);
+      // Once a show's start time is behind us it moves to the history list and
+      // collapses — see the .show-item--past rules in styles.css.
+      item.classList.toggle("show-item--past", isPast);
+      const history = document.querySelector(".show-history");
+      if (isPast && history && !history.contains(item)) {
+        history.querySelector(".show-list").append(item);
+      }
     });
+
+    const history = document.querySelector(".show-history");
+    if (history) history.hidden = !history.querySelector(".show-item");
   }
 
   // Håller event-schemat i takt med sidan, på samma sätt som buildFaqSchema:

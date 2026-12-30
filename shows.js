@@ -134,6 +134,51 @@
         status: "onsale", host: "improvisationsteatern",
         url: "https://improvisationsteater.se/utbud/salongen-varen-2026-pa-sondagar-kl-18/"
       }
+    },
+    {
+      date: "2027-01-22", time: "19:30", venue: "kransen", price: 150,
+      series: "fiction", desc: "fiction", guestPhoto: "lilla-improteatern.jpg",
+      sv: "Slams Fiction med Lilla Improteatern", en: "Slams Fiction with Lilla Improteatern",
+      tickets: {
+        status: "onsale", host: "own", validFrom: "2026-12-30",
+        url: "https://presensimpro.culmas.io/show/x0K0hO0UjRgzaJFJ1WqR?from=component-api"
+      }
+    },
+    {
+      date: "2027-02-19", time: "19:30", venue: "kransen", price: 150,
+      series: "fiction", desc: "fiction", guestPhoto: "kottet.jpg",
+      sv: "Slams Fiction med Köttet", en: "Slams Fiction with Köttet",
+      tickets: {
+        status: "onsale", host: "own", validFrom: "2026-12-30",
+        url: "https://presensimpro.culmas.io/show/yfuuZhJhTXYU2HzA4IUM?from=component-api"
+      }
+    },
+    {
+      date: "2027-03-12", time: "19:30", venue: "kransen", price: 150,
+      series: "fiction", desc: "fiction", guestPhoto: "erik-och-my.jpg",
+      sv: "Slams Fiction med Erik och My", en: "Slams Fiction with Erik and My",
+      tickets: {
+        status: "onsale", host: "own", validFrom: "2026-12-30",
+        url: "https://presensimpro.culmas.io/show/eLLr2tMaNBFKeaCe3cNG?from=component-api"
+      }
+    },
+    {
+      date: "2027-04-16", time: "19:30", venue: "kransen", price: 150,
+      series: "fiction", desc: "fiction",
+      sv: "Slams Fiction med gäst", en: "Slams Fiction with a guest",
+      tickets: {
+        status: "onsale", host: "own", validFrom: "2026-12-30",
+        url: "https://presensimpro.culmas.io/show/QsJmtdr7KVJfMcChvT34?from=component-api"
+      }
+    },
+    {
+      date: "2027-05-21", time: "19:30", venue: "kransen", price: 150,
+      series: "fiction", desc: "fiction",
+      sv: "Slams Fiction med gäst", en: "Slams Fiction with a guest",
+      tickets: {
+        status: "onsale", host: "own", validFrom: "2026-12-30",
+        url: "https://presensimpro.culmas.io/show/czvSubQDq5uZ5cbqPdkV?from=component-api"
+      }
     }
   ];
 

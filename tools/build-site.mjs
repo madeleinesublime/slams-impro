@@ -4,7 +4,8 @@
 //
 // Skriptet rör bara det som ligger mellan markörerna i HTML-filerna:
 //
-//   <!-- shows:start --> ... <!-- shows:end -->      showlistan
+//   <!-- shows:start --> ... <!-- shows:end -->      kommande shower
+//   <!-- history:start --> ... <!-- history:end -->  tidigare shower
 //   <!-- events:start --> ... <!-- events:end -->    JSON-LD med alla event
 //
 // Allt annat i filerna lämnas orört. Inga beroenden — bara Node.
@@ -101,13 +102,16 @@ function nameRow(show) {
   ].join("\n");
 }
 
-function showItem(show) {
+function showItem(show, isPast) {
   const classes = ["show-item"];
   if (!data.isFiction(show)) classes.push("show-item--guest");
 
+  if (isPast) classes.push("show-item--past");
+  const year = isPast ? ` ${show.date.slice(0, 4)}` : "";
+
   return [
     `      <li class="${classes.join(" ")}" data-show-date="${show.date}">`,
-    `        <time class="show-date" datetime="${show.date}T${show.time}">${svDate(show)}</time>`,
+    `        <time class="show-date" datetime="${show.date}T${show.time}">${svDate(show)}${year}</time>`,
     `        <div class="show-info">`,
     nameRow(show),
     `          <span class="show-meta">${esc(svMeta(show))}</span>`,
@@ -119,9 +123,11 @@ function showItem(show) {
 
 // filter: "fiction" ger bara Slams Fiction-kvällarna, annars alla shower.
 // base: sökvägsprefix för sidor som inte ligger i roten.
-function showList(filter, base) {
-  const list = filter === "fiction" ? SHOWS.filter(data.isFiction) : SHOWS;
-  return list.map(showItem).join("\n").replaceAll("{BASE}", base);
+// past: true ger historiken, false de kommande showerna.
+function showList(filter, base, past, now) {
+  const list = (filter === "fiction" ? SHOWS.filter(data.isFiction) : SHOWS)
+    .filter((show) => (data.startTime(show) < now) === past);
+  return list.map((show) => showItem(show, past)).join("\n").replaceAll("{BASE}", base);
 }
 
 // ------------------------------------------------------------ strukturerad data
@@ -172,7 +178,7 @@ function eventOf(show, now) {
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     inLanguage: "sv",
     url: data.isFiction(show) ? `${SITE}/slams-fiction/` : `${SITE}/#shows`,
-    image: `${SITE}/assets/hero-ensemble.jpg`,
+    image: `${SITE}/assets/hero-slams.jpg`,
     description: DESCRIPTIONS[show.desc].sv,
     location: placeOf(show),
     performer: { "@id": `${SITE}/#slams` },
@@ -192,7 +198,7 @@ function seriesNode() {
     name: "Slams Fiction",
     url: `${SITE}/slams-fiction/`,
     description:
-      "Slams Fiction är Slams egen återkommande show i Presens improkällare i Midsommarkransen i Stockholm. Ingenting är skrivet i förväg — hela kvällen byggs på publikens förslag och spelas bara en gång. Varje föreställning har en inbjuden gäst. Start 20:00, cirka två timmar inklusive paus, biljett 150 kr.",
+      "Slams Fiction är Slams egen återkommande show i Presens improkällare i Midsommarkransen i Stockholm. Ingenting är skrivet i förväg — hela kvällen byggs på publikens förslag och spelas bara en gång. Varje föreställning har en inbjuden gäst. Start 19:30, cirka två timmar inklusive paus, biljett 150 kr.",
     inLanguage: "sv",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
@@ -241,7 +247,11 @@ const PAGES = [
 for (const page of PAGES) {
   const path = join(ROOT, page.file);
   let html = readFileSync(path, "utf8");
-  html = replaceBlock(html, "shows", showList(page.filter, page.base), page.file);
+  const history = showList(page.filter, page.base, true, now);
+  html = replaceBlock(html, "shows", showList(page.filter, page.base, false, now), page.file);
+  html = replaceBlock(html, "history", history, page.file);
+  // Göm rubriken "Tidigare shower" så länge det inte finns någon historik.
+  html = html.replace(/<details class="show-history"( hidden)?>/, `<details class="show-history"${history ? "" : " hidden"}>`);
   html = replaceBlock(html, "events", eventsJsonLd(page.filter, now), page.file);
   writeFileSync(path, html);
   console.log(`skrev ${page.file}`);
