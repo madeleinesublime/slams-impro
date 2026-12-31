@@ -134,6 +134,8 @@ figure img { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fi
 figure p { font-size:16px; line-height:1.5; }
 figcaption { display:flex; flex-direction:column; gap:6px; }
 .people { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:36px 20px; }
+/* Sju personer: fyra på första raden och tre på andra. */
+@media (min-width:640px) { .people { grid-template-columns:repeat(4,minmax(0,260px)); } .people h3 { font-size:clamp(17px,2.2vw,28px); overflow-wrap:anywhere; } }
 
 .gen { display:flex; flex-wrap:wrap; gap:20px; }
 .gen-item { flex:1; min-width:220px; border-top:2px solid var(--amber); padding-top:14px; color:var(--dim); }
@@ -193,7 +195,7 @@ h1, h2, h3 { overflow-wrap:break-word; }
 [hidden] { display:none !important; }
 p a, li a { text-underline-offset:3px; }
 .long h1, .event h1 { max-width:1000px; font-size:clamp(34px,5.4vw,72px); }
-.hero-home.long h1 { font-size:clamp(40px,7vw,92px); }
+.hero-home.long h1 { font-size:clamp(44px,8vw,104px); line-height:1.08; }
 .lead.strong, p.strong { font-weight:700; color:var(--text); }
 .intro { max-width:760px; }
 .sv-only:lang(en), :lang(en) .sv-only { display:none; }
@@ -255,7 +257,7 @@ p a, li a { text-underline-offset:3px; }
   .show { display:grid; grid-template-columns:84px 1fr; align-items:start; gap:12px 14px; padding:14px; }
   .show > .tba { font-size:11px; padding:4px; }
   .show .btn, .show .soldout { grid-column:1/-1; }
-  .hero-home.long h1 { font-size:40px; }
+  .hero-home.long h1 { font-size:clamp(40px,11.6vw,46px); }
   .hero-home .hero-copy { gap:12px; padding-bottom:28px; }
   .hero-home .lead { font-size:16px; }
   .footer { flex-direction:column; }
@@ -263,3 +265,6 @@ p a, li a { text-underline-offset:3px; }
   .buybar.is-on { transform:none; visibility:visible; }
 }
 .tips { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:12px; line-height:1.6; }
+/* Mindre bild med luft till vänster (popcornbilden på startsidan). */
+.split.split-liten > img { flex:0 1 380px; min-width:260px; width:380px; height:auto; align-self:center; margin:40px 0 40px var(--x); }
+@media (max-width:700px) { .split.split-liten > img { flex:none; width:auto; max-width:calc(100% - 2 * var(--x)); height:auto; margin:28px var(--x) 0; } }
