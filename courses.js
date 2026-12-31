@@ -1,5 +1,5 @@
 // Slams — kursdatan för /ga-kurs/. Kör `node tools/build-site.mjs` efter ändring.
-// Passerad kursstart döljs av site.js (tid och knapp byts mot en kort rad).
+// Utan "start" visas kortet med "Ingen kursstart just nu". När första tillfället börjat visas "Kursen har börjat" utan bokningsknapp.
 export const COURSES = [
   { name: "Ville", start: "2027-02-01", image: "kurs-ville.jpg", height: 1196,
     day: { sv: "Måndagar 17.25–19.25", en: "Mondays 5.25–7.25 pm" }, venue: "PIK Vasastan",
@@ -16,5 +16,11 @@ export const COURSES = [
     venueEn: "Presens Impro Theatre, Midsommarkransen",
     url: "https://presensimpro.culmas.io/class/nyPFKks6mbma8ZSDBtlQ",
     text: { sv: "Madeleine har spelat i Presens house team och står ofta på scen i Kransen. Hon tar med sig sin improglädje och sin förkärlek för oväntade idéer in i kursrummet.",
-      en: "Madeleine has performed with the Presens house team and is a regular on the Kransen stage. She brings a love of improv and unexpected ideas to class." } }
+      en: "Madeleine has performed with the Presens house team and is a regular on the Kransen stage. She brings a love of improv and unexpected ideas to class." } },
+  { name: "Kim", image: "portratt-kim.jpg", width: 700, height: 933,
+    text: { sv: "Kim är den mest erfarna kursledaren av oss och har hållit otaliga kurser. Med Kim blir det tryggt att prova.",
+      en: "Kim is the most experienced teacher among us and has led countless classes. With Kim, it feels safe to give it a go." } },
+  { name: "Louise", image: "portratt-louise.jpg", width: 700, height: 933,
+    text: { sv: "Louise har haft sin egen show, The Kitchen, och vet hur läskig första gången kan vara.",
+      en: "With a past show called The Kitchen, Louise knows how scary the first time can be." } }
 ];

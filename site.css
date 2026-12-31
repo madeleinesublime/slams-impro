@@ -151,6 +151,7 @@ details p { padding-top:10px; }
 .person { max-width:520px; display:flex; flex-direction:column; gap:14px; }
 .person img { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; }
 .person p { flex:1; font-size:16px; line-height:1.6; }
+.course-over { display:flex; flex-direction:column; gap:14px; }
 .person dl { margin:0; }
 .person dl div { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid var(--line); font-size:15px; }
 .person dt { color:var(--dim); }
@@ -261,3 +262,4 @@ p a, li a { text-underline-offset:3px; }
   .buybar { display:block; position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:8; padding:15px; background:var(--amber); color:var(--bg); text-align:center; font-weight:700; text-decoration:none; box-shadow:0 6px 24px rgba(0,0,0,.6); transform:translateY(160%); visibility:hidden; transition:transform .25s, visibility .25s; }
   .buybar.is-on { transform:none; visibility:visible; }
 }
+.tips { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:12px; line-height:1.6; }

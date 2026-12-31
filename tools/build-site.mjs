@@ -165,19 +165,38 @@ function dateBlock(page, now, withIntro) {
 }
 
 function courseCard(c, base) {
+  const open = [
+    `      <article class="person"`,
+    `        <img src="${base}assets/web/${c.image}" alt="${c.name}, kursledare" data-en-alt="${c.name}, teacher" width="${c.width || 900}" height="${c.height}" loading="lazy">`,
+    `        <h3>${c.name}</h3>`,
+    `        ${t("p", c.text.sv, c.text.en)}`
+  ];
+  // Samma uppbyggnad som de bokningsbara: en rad om start och en knapp.
+  const subject = (text) => `mailto:slamsimpro@gmail.com?subject=${encodeURIComponent(text)}`;
+  const none = (hidden, sv, english) => [
+    `        <div class="course-over"${hidden ? " hidden" : ""}>`,
+    `          <dl><div>${t("dt", "Start", "Starts")}${t("dd", sv, english)}</div></dl>`,
+    `          <a class="btn btn-ghost" href="${subject(`Nästa kurs med ${c.name}`)}" data-href-en="${subject(`Next class with ${c.name}`)}" ${en("Ask about the next class")}>Fråga om nästa kurs</a>`,
+    `        </div>`
+  ].join("\n");
+  // Utan kursstart: samma kort, men utan tider och bokningsknapp.
+  if (!c.start) {
+    open[0] += ">";
+    return [...open, none(false, "Inget datum just nu", "No date right now"), `      </article>`].join("\n");
+  }
   const [y, m, d] = c.start.split("-").map(Number);
   const dl = [["Start", "Starts", `${d} ${MONTHS_LONG[m - 1]} ${y}`, `${d} ${MONTHS_EN[m - 1]} ${y}`],
     ["Tid", "Time", c.day.sv, c.day.en], ["Plats", "Venue", c.venue, c.venueEn || c.venue]]
     .map(([k, ken, v, ven]) => `<div>${t("dt", k, ken)}${t("dd", v, ven)}</div>`).join("");
-  const until = new Date(`${c.start}T23:59:00${data.stockholmOffset(c.start)}`).getTime();
+  // Bokningen stängs när första kurstillfället börjar (klockslaget i "day").
+  const [, hh, mm] = c.day.sv.match(/(\d{1,2})[.:](\d{2})/) || [null, "23", "59"];
+  const until = new Date(`${c.start}T${hh.padStart(2, "0")}:${mm}:00${data.stockholmOffset(c.start)}`).getTime();
+  open[0] += ` data-course="${until}">`;
   return [
-    `      <article class="person" data-course="${until}">`,
-    `        <img src="${base}assets/web/${c.image}" alt="${c.name}, kursledare" data-en-alt="${c.name}, teacher" width="900" height="${c.height}" loading="lazy">`,
-    `        <h3>${c.name}</h3>`,
-    `        ${t("p", c.text.sv, c.text.en)}`,
+    ...open,
     `        <dl>${dl}</dl>`,
     `        <a class="btn" href="${c.url}" target="_blank" rel="noopener" ${en(`Book a class with ${c.name}`)}>Boka kurs med ${c.name}</a>`,
-    `        <p class="meta course-over" hidden ${en("No new class scheduled right now.")}>Ingen kursstart just nu.</p>`,
+    none(true, "Kursen har börjat", "The class has started"),
     `      </article>`
   ].join("\n");
 }
