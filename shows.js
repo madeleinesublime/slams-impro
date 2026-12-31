@@ -52,7 +52,8 @@
 
   // series: "fiction" = del av EventSeries Slams Fiction, annars gästspel.
   // tickets.host: "own" = vår egen biljettknapp, annars vem som säljer.
-  // tickets.status: "onsale" | "soon" (biljetter ej släppta än).
+  // tickets.status: "onsale" | "soon" (biljetter ej släppta än) | "soldout".
+  // intro: ingress på datumkort och egen evenemangssida (/shower/slams-fiction-ÅÅÅÅ-MM-DD/).
   const SHOWS = [
     {
       date: "2026-08-29", time: "20:00", venue: "kransen", price: 120,
@@ -139,6 +140,10 @@
       date: "2027-01-22", time: "19:30", venue: "kransen", price: 150,
       series: "fiction", desc: "fiction", guestPhoto: "lilla-improteatern.jpg",
       sv: "Slams Fiction med Lilla Improteatern", en: "Slams Fiction with Lilla Improteatern",
+      intro: {
+        sv: "Två improgrupper, en scen och absolut ingen aning om hur kvällen kommer att sluta. Vi börjar året i Kransen tillsammans med Lilla Improteatern.",
+        en: "Two improv groups, one stage and no idea how the evening will end. We kick off the year in Kransen with Lilla Improteatern."
+      },
       tickets: {
         status: "onsale", host: "own", validFrom: "2026-12-30",
         url: "https://presensimpro.culmas.io/show/x0K0hO0UjRgzaJFJ1WqR?from=component-api"
@@ -148,6 +153,10 @@
       date: "2027-02-19", time: "19:30", venue: "kransen", price: 150,
       series: "fiction", desc: "fiction", guestPhoto: "kottet.jpg",
       sv: "Slams Fiction med Köttet", en: "Slams Fiction with Köttet",
+      intro: {
+        sv: "Februari behöver fler skratt. Köttet gästar vår improviserade tv-kväll där publiken står för inspirationen och vi för konsekvenserna.",
+        en: "February could use a laugh. Köttet joins us for a night of improvised TV. You supply the inspiration. We deal with the consequences."
+      },
       tickets: {
         status: "onsale", host: "own", validFrom: "2026-12-30",
         url: "https://presensimpro.culmas.io/show/yfuuZhJhTXYU2HzA4IUM?from=component-api"
@@ -156,7 +165,11 @@
     {
       date: "2027-03-12", time: "19:30", venue: "kransen", price: 150,
       series: "fiction", desc: "fiction", guestPhoto: "erik-och-my.jpg",
-      sv: "Slams Fiction med Erik och My", en: "Slams Fiction with Erik and My",
+      sv: "Slams Fiction med Erik och My", en: "Slams Fiction with Erik och My",
+      intro: {
+        sv: "Vad händer när Erik och My kliver in i vår improviserade tv-värld? Det finns bara ett sätt att ta reda på det.",
+        en: "What happens when Erik och My step into our world of improvised TV? Only one way to find out."
+      },
       tickets: {
         status: "onsale", host: "own", validFrom: "2026-12-30",
         url: "https://presensimpro.culmas.io/show/eLLr2tMaNBFKeaCe3cNG?from=component-api"
@@ -165,7 +178,11 @@
     {
       date: "2027-04-16", time: "19:30", venue: "kransen", price: 150,
       series: "fiction", desc: "fiction",
-      sv: "Slams Fiction med gäst", en: "Slams Fiction with a guest",
+      sv: "Slams Fiction med hemlig gäst", en: "Slams Fiction – guest to be announced",
+      intro: {
+        sv: "Vi har en gäst på gång. Resten får vi hitta på när ni kommer.",
+        en: "We’ve got a guest in the works. We’ll make up the rest when you get here."
+      },
       tickets: {
         status: "onsale", host: "own", validFrom: "2026-12-30",
         url: "https://presensimpro.culmas.io/show/QsJmtdr7KVJfMcChvT34?from=component-api"
@@ -174,7 +191,11 @@
     {
       date: "2027-05-21", time: "19:30", venue: "kransen", price: 150,
       series: "fiction", desc: "fiction",
-      sv: "Slams Fiction med gäst", en: "Slams Fiction with a guest",
+      sv: "Slams Fiction med hemlig gäst", en: "Slams Fiction – guest to be announced",
+      intro: {
+        sv: "Vad ska vi sända en fredagskväll i maj? Ge oss ett ord så drar vi i gång kvällens första program.",
+        en: "What should we air on a Friday night in May? Give us a word and we’ll start the first programme."
+      },
       tickets: {
         status: "onsale", host: "own", validFrom: "2026-12-30",
         url: "https://presensimpro.culmas.io/show/czvSubQDq5uZ5cbqPdkV?from=component-api"

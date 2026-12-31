@@ -11,7 +11,8 @@
 //
 // Allt annat i filerna lämnas orört. Inga beroenden — bara Node.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { COURSES } from "../courses.js";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -94,6 +95,173 @@ function row(show, base, isPast) {
 
 const isPastShow = (show, now) => data.startTime(show) < now;
 
+// ---------------------------------------------------- DATUM, kurser, evenemang
+
+const WEEKDAYS = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"];
+const WEEKDAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const longDate = (date) => {
+  const [y, m, d] = date.split("-").map(Number);
+  const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return { sv: `${WEEKDAYS[wd]} ${d} ${MONTHS_LONG[m - 1]} ${y}`, en: `${WEEKDAYS_EN[wd]} ${d} ${MONTHS_EN[m - 1]} ${y}` };
+};
+const kr = (show) => ({ sv: `${show.price} kr`, en: `SEK ${show.price}` });
+const hasPage = (show) => data.isFiction(show) && Boolean(show.intro);
+const slug = (show) => `shower/slams-fiction-${show.date}/`;
+const venueFull = (show) => show.venue === "kransen"
+  ? { sv: "Presens improkällare, Midsommarkransen", en: "Presens Impro Theatre, Midsommarkransen" }
+  : { sv: data.venueOf(show).name, en: data.venueOf(show).name };
+const t = (tag, sv, enText, attrs = "") => `<${tag}${attrs ? " " + attrs : ""} ${en(enText)}>${esc(sv)}</${tag}>`;
+
+function ticketControl(show) {
+  const d = longDate(show.date), price = kr(show), status = show.tickets.status;
+  if (status === "soldout") return t("span", "Slutsålt", "Sold out", 'class="soldout"');
+  if (status === "soon") return t("span", "Biljetter släpps senare", "Tickets released later", 'class="meta"');
+  return `<a class="btn" href="${esc(show.tickets.url)}" target="_blank" rel="noopener" aria-label="Köp biljetter – ${price.sv}, ${d.sv}" data-en-aria-label="Get tickets – ${price.en}, ${d.en}" ${en(`Get tickets – ${price.en}`)}>Köp biljetter – ${price.sv}</a>`;
+}
+
+function dateItem(show, base, withIntro) {
+  const d = longDate(show.date);
+  const guest = show.guestPhoto
+    ? guestImage(show, base, "")
+    : `<span class="tba" ${en("Guest to be announced")}>Gästen avslöjas snart</span>`;
+  const title = hasPage(show) ? `<a href="${base}${slug(show)}" ${en(show.en)}>${esc(show.sv)}</a>` : `<span ${en(show.en)}>${esc(show.sv)}</span>`;
+  const meta = { sv: `${clock(show)} · ${venueFull(show).sv}`, en: `${clock(show)} · ${venueFull(show).en}` };
+  return [
+    `      <article class="show" data-start="${data.startTime(show)}">`,
+    `        ${guest}`,
+    `        <div class="show-info">`,
+    `          <p class="show-date"><time datetime="${show.date}T${show.time}" ${en(d.en)}>${d.sv}</time></p>`,
+    `          <h3>${title}</h3>`,
+    `          ${t("p", meta.sv, meta.en, 'class="meta"')}`,
+    withIntro && show.intro && `          ${t("p", show.intro.sv, show.intro.en, 'class="show-intro"')}`,
+    `        </div>`,
+    `        ${ticketControl(show)}`,
+    `      </article>`
+  ].filter(Boolean).join("\n");
+}
+
+const EMPTY = {
+  sv: 'Nya datum kommer snart. Följ Slams på <a href="https://instagram.com/slamsimpro" target="_blank" rel="noopener">Instagram</a> så får du veta när vi släpper biljetterna.',
+  en: 'More dates coming soon. Follow Slams on <a href="https://instagram.com/slamsimpro" target="_blank" rel="noopener">Instagram</a> for ticket releases.'
+};
+
+function dateBlock(page, now, withIntro) {
+  const list = SHOWS.filter((show) => !isPastShow(show, now) && (page.filter !== "fiction" || data.isFiction(show)));
+  const kransen = list.filter((show) => data.isFiction(show) && show.venue === "kransen");
+  const facts = {
+    sv: "Insläpp 19.00 · Show 19.30–cirka 21.30 inklusive paus · 150 kr · Spelas på svenska",
+    en: "Doors 7 pm · Show 7.30–approx. 9.30 pm including an interval · SEK 150 · Performed in Swedish"
+  };
+  // Kransens pris och tider skrivs bara ut när det finns datum i Kransen.
+  return [
+    `<div class="datum${withIntro ? " datum-long" : ""}">`,
+    kransen.length && `  ${t("p", facts.sv, facts.en, 'class="datum-facts"')}`,
+    `  <div class="shows">`,
+    ...list.map((show) => dateItem(show, page.base, withIntro)),
+    `  </div>`,
+    `  <p class="empty"${list.length ? " hidden" : ""} ${en(EMPTY.en)}>${EMPTY.sv}</p>`,
+    `</div>`
+  ].filter(Boolean).join("\n");
+}
+
+function courseCard(c, base) {
+  const [y, m, d] = c.start.split("-").map(Number);
+  const dl = [["Start", "Starts", `${d} ${MONTHS_LONG[m - 1]} ${y}`, `${d} ${MONTHS_EN[m - 1]} ${y}`],
+    ["Tid", "Time", c.day.sv, c.day.en], ["Plats", "Venue", c.venue, c.venueEn || c.venue]]
+    .map(([k, ken, v, ven]) => `<div>${t("dt", k, ken)}${t("dd", v, ven)}</div>`).join("");
+  const until = new Date(`${c.start}T23:59:00${data.stockholmOffset(c.start)}`).getTime();
+  return [
+    `      <article class="person" data-course="${until}">`,
+    `        <img src="${base}assets/web/${c.image}" alt="${c.name}, kursledare" data-en-alt="${c.name}, teacher" width="900" height="${c.height}" loading="lazy">`,
+    `        <h3>${c.name}</h3>`,
+    `        ${t("p", c.text.sv, c.text.en)}`,
+    `        <dl>${dl}</dl>`,
+    `        <a class="btn" href="${c.url}" target="_blank" rel="noopener" ${en(`Book a class with ${c.name}`)}>Boka kurs med ${c.name}</a>`,
+    `        <p class="meta course-over" hidden ${en("No new class scheduled right now.")}>Ingen kursstart just nu.</p>`,
+    `      </article>`
+  ].join("\n");
+}
+
+const EVENT_TEXT = {
+  sv: 'Vi zappar mellan såpa, film och bloopers. Du får gärna ropa ett förslag eller bara luta dig tillbaka. Ingen behöver gå upp på scen. Ät middag innan du kommer. I baren finns dryck med och utan alkohol, chips och ibland godis. Lokalen ligger en trappa ner och saknar hiss.',
+  en: 'We flip between soap operas, films and bloopers. Suggest something or sit back and watch. You’ll never have to get on stage. Have dinner first. The bar sells alcoholic and non-alcoholic drinks, crisps and sometimes sweets. The theatre is down one flight of stairs with no lift.'
+};
+const FACTS = [
+  ["Slams Fiction · Improviserad komedi med Slams i Stockholm", "Slams Fiction · Live improv comedy by Slams in Stockholm"],
+  ["Presens improkällare · Tegelbruksvägen 28, Midsommarkransen", "Presens Impro Theatre · Tegelbruksvägen 28, Midsommarkransen"],
+  ["150 kr per person", "SEK 150 per person"],
+  ["Insläpp 19.00 · Show 19.30–cirka 21.30 inklusive paus", "Doors 7 pm · Show 7.30–approx. 9.30 pm including an interval"],
+  ["Spelas på svenska · Frivilliga publikförslag · Inga förkunskaper behövs", "Performed in Swedish · Suggestions optional · No experience needed"]
+];
+
+// Egna evenemangssidor. Meny och sidfot lånas från /shower/.
+function writeEventPages(now) {
+  const source = readFileSync(join(ROOT, "shower/index.html"), "utf8");
+  const deeper = (html) => html.replace(/(href|src)="\.\.\//g, '$1="../../').replace(/ aria-current="page"/g, "");
+  const nav = deeper(source.match(/<nav class="nav"[\s\S]*?<\/nav>/)[0]);
+  const footer = deeper(source.match(/<footer class="footer">[\s\S]*?<\/footer>/)[0]);
+  const urls = [];
+  for (const show of SHOWS.filter(hasPage)) {
+    const d = longDate(show.date), path = slug(show), url = `${SITE}/${path}`, past = isPastShow(show, now);
+    const title = { sv: `${show.sv}, ${d.sv}`, en: `${show.en}, ${d.en}` };
+    const event = { "@context": "https://schema.org", ...eventOf(show, now) };
+    const ended = `<div class="ended"${past ? "" : " hidden"}>${t("p", "Föreställningen har spelats", "This show has ended", 'class="lead strong"')}<a class="btn" href="../" ${en("See upcoming shows")}>Se kommande shower</a></div>`;
+    const html = `<!DOCTYPE html>
+<html lang="sv" data-title-en="${esc(title.en)} – Slams" data-desc-en="${esc(show.intro.en)}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js");</script>
+<title>${esc(title.sv)} – Slams</title>
+<meta name="description" content="${esc(show.intro.sv)}">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${esc(title.sv)} – Slams">
+<meta property="og:description" content="${esc(show.intro.sv)}">
+<meta property="og:image" content="${SITE}/assets/web/bild-101.jpg">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="Slams">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content">Hoppa till innehållet</a>
+<header class="top">${nav}</header>
+<main id="main">
+<section class="section event" data-start="${data.startTime(show)}">
+  ${t("h1", show.sv, show.en)}
+  <p class="show-date"><time datetime="${show.date}T${show.time}" ${en(d.en)}>${d.sv}</time> · ${clock(show)}</p>
+  ${show.guestPhoto ? guestImage(show, "../../", 'class="event-guest" ') : ""}
+  ${t("p", show.intro.sv, show.intro.en, 'class="lead"')}
+  <ul class="facts">${FACTS.map(([a, b]) => t("li", a, b)).join("")}</ul>
+  ${past ? "" : `<div class="upcoming">${ticketControl(show)}</div>`}
+  ${ended}
+  ${t("p", EVENT_TEXT.sv, EVENT_TEXT.en)}
+  <p class="links"><a href="../../fragor-och-svar/" ${en("Plan your visit")}>Mer inför besöket</a><a href="../" ${en("All shows and tickets")}>Alla shower och biljetter</a></p>
+</section>
+</main>
+${footer}
+<script type="application/ld+json">
+${JSON.stringify(event, null, 2)}
+</script>
+<script src="../../site.js"></script>
+</body>
+</html>
+`;
+    mkdirSync(join(ROOT, path), { recursive: true });
+    writeFileSync(join(ROOT, path, "index.html"), html);
+    urls.push([path, "0.7"]);
+    console.log(`skrev ${path}index.html`);
+  }
+  return urls;
+}
+
 const BLOCKS = {
   cards: (page, now) => SHOWS
     .filter((show) => !isPastShow(show, now) && (page.filter !== "fiction" || data.isFiction(show)))
@@ -105,7 +273,10 @@ const BLOCKS = {
     .filter((show) => isPastShow(show, now))
     .reverse()
     .map((show) => row(show, page.base, true)).join("\n"),
-  events: (page, now) => eventsJsonLd(page.filter, now)
+  events: (page, now) => eventsJsonLd(page.filter, now),
+  datum: (page, now) => dateBlock(page, now, false),
+  datumrows: (page, now) => dateBlock(page, now, true),
+  courses: (page) => COURSES.map((c) => courseCard(c, page.base)).join("\n")
 };
 
 // ------------------------------------------------------------ strukturerad data
@@ -131,7 +302,7 @@ function offersOf(show, isPast) {
     price: String(show.price),
     priceCurrency: "SEK",
     url: t.url,
-    availability: t.status === "soon" ? "https://schema.org/PreOrder" : "https://schema.org/InStock"
+    availability: t.status === "soon" ? "https://schema.org/PreOrder" : t.status === "soldout" ? "https://schema.org/SoldOut" : "https://schema.org/InStock"
   };
   if (t.validFrom) offer.validFrom = t.validFrom;
   if (t.status !== "soon") offer.category = "primary";
@@ -155,9 +326,9 @@ function eventOf(show, now) {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     inLanguage: "sv",
-    url: data.isFiction(show) ? `${SITE}/slams-fiction/` : `${SITE}/shower/`,
+    url: hasPage(show) ? `${SITE}/${slug(show)}` : data.isFiction(show) ? `${SITE}/slams-fiction/` : `${SITE}/shower/`,
     image: `${SITE}/assets/hero-slams.jpg`,
-    description: DESCRIPTIONS[show.desc].sv,
+    description: show.intro ? show.intro.sv : DESCRIPTIONS[show.desc].sv,
     location: placeOf(show),
     performer: { "@id": `${SITE}/#slams` },
     organizer: { "@type": "Organization", ...venue.organizer }
@@ -219,9 +390,13 @@ const now = Date.now();
 
 // blocks: vilka markörer sidan har och som ska fyllas i.
 const PAGES = [
-  { file: "index.html", base: "", filter: null, blocks: ["cards", "events"] },
-  { file: "shower/index.html", base: "../", filter: null, blocks: ["shows", "history", "events"] },
-  { file: "slams-fiction/index.html", base: "../", filter: "fiction", blocks: ["cards", "events"] }
+  { file: "index.html", base: "", filter: null, blocks: ["datum", "events"] },
+  { file: "shower/index.html", base: "../", filter: null, blocks: ["datumrows", "history", "events"] },
+  { file: "slams-fiction/index.html", base: "../", filter: "fiction", blocks: ["datum", "events"] },
+  { file: "rolig-dejt-stockholm/index.html", base: "../", filter: "fiction", blocks: ["datum"] },
+  { file: "rolig-fredag-stockholm/index.html", base: "../", filter: "fiction", blocks: ["datum"] },
+  { file: "alternativ-till-standup-stockholm/index.html", base: "../", filter: "fiction", blocks: ["datum"] },
+  { file: "ga-kurs/index.html", base: "../", filter: null, blocks: ["courses"] }
 ];
 
 for (const page of PAGES) {
@@ -234,10 +409,14 @@ for (const page of PAGES) {
 
 // Sitemapen får dagens datum som lastmod — den ändras i praktiken varje gång
 // showlistan gör det.
+const eventUrls = writeEventPages(now);
+
 const today = new Date().toISOString().slice(0, 10);
 const URLS = [
   ["", "1.0"], ["shower/", "0.9"], ["slams-fiction/", "0.8"], ["ensemblen/", "0.6"], ["om-impro/", "0.6"],
-  ["fragor-och-svar/", "0.6"], ["ga-kurs/", "0.6"], ["anlita-oss/", "0.7"]
+  ["fragor-och-svar/", "0.6"], ["ga-kurs/", "0.6"], ["anlita-oss/", "0.7"],
+  ["rolig-dejt-stockholm/", "0.6"], ["rolig-fredag-stockholm/", "0.6"], ["alternativ-till-standup-stockholm/", "0.6"],
+  ["presentkort-improteater-stockholm/", "0.6"], ...eventUrls
 ];
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',

@@ -10,12 +10,42 @@
 
   // Dölj shower som redan börjat, även om sajten inte byggts om sedan dess.
   const upcoming = (el) => Number(el.dataset.start) > Date.now();
-  for (const list of document.querySelectorAll(".cards")) {
-    const max = Number(list.dataset.max || 5);
-    let shown = 0;
-    for (const card of list.children) card.hidden = !(upcoming(card) && ++shown <= max);
+  for (const block of document.querySelectorAll(".datum")) {
+    let left = 0;
+    for (const show of block.querySelectorAll(".show")) {
+      show.hidden = !upcoming(show);
+      if (!show.hidden) left++;
+    }
+    block.querySelector(".empty").hidden = left > 0;
+    const facts = block.querySelector(".datum-facts");
+    if (facts) facts.hidden = left === 0;
+  }
+  for (const el of document.querySelectorAll("[data-until]")) el.hidden = Date.parse(el.dataset.until) < Date.now();
+  const event = document.querySelector(".event");
+  if (event && !upcoming(event)) {
+    event.querySelector(".upcoming")?.remove();
+    event.querySelector(".ended").hidden = false;
+  }
+  for (const card of document.querySelectorAll("[data-course]")) {
+    if (Number(card.dataset.course) > Date.now()) continue;
+    card.querySelector("dl").hidden = true;
+    card.querySelector(".btn").hidden = true;
+    card.querySelector(".course-over").hidden = false;
   }
   for (const row of document.querySelectorAll(".rows:not(.rows-past) .row")) row.hidden = !upcoming(row);
+
+  // Köpknappen längst ner i mobilen visas när sidhuvudet har rullat förbi,
+  // och göms igen när datumen syns.
+  const bar = document.querySelector(".buybar");
+  const head = document.querySelector("header");
+  if (bar && head && "IntersectionObserver" in window) {
+    const seen = new Set();
+    const watch = new IntersectionObserver((entries) => {
+      for (const entry of entries) seen[entry.isIntersecting ? "add" : "delete"](entry.target);
+      bar.classList.toggle("is-on", seen.size === 0);
+    });
+    for (const el of [head, document.getElementById("datum"), document.querySelector(".footer")]) if (el) watch.observe(el);
+  }
 
   // Hamburgermenyn i mobilen.
   const toggle = document.querySelector(".nav-toggle");
@@ -49,6 +79,10 @@
         el.setAttribute(attr, en ? el.getAttribute(`data-en-${attr}`) : el.dataset["sv" + key]);
       }
     }
+    for (const el of document.querySelectorAll("[data-href-en]")) {
+      el.dataset.svHref ??= el.getAttribute("href");
+      el.setAttribute("href", en ? el.dataset.hrefEn : el.dataset.svHref);
+    }
     document.title = en && root.dataset.titleEn ? root.dataset.titleEn : swedish.title;
     if (description) description.content = en && root.dataset.descEn ? root.dataset.descEn : swedish.desc;
     for (const button of document.querySelectorAll("[data-lang]")) {
@@ -63,21 +97,40 @@
   }
   if (lang === "en") setLang("en");
 
-  // Porträtten på Ensemblen: 1 → 2 → 1, och för dem med tre bilder 1 → 2 → 1 → 3.
-  for (const flip of document.querySelectorAll(".flip")) {
-    const hasThird = Boolean(flip.querySelector(".alt-c"));
-    flip.addEventListener("click", () => {
-      flip.classList.add("is-tapped");
-      if (flip.dataset.show) {
-        delete flip.dataset.show;
-        if (hasThird) flip.dataset.alt = flip.dataset.alt === "c" ? "b" : "c";
-        return;
-      }
-      flip.dataset.show = hasThird && flip.dataset.alt === "c" ? "c" : "b";
+  // Publikcitaten på startsidan turas om. Pausar när musen ligger över,
+  // och vid minskad rörelse visas båda under varandra.
+  const quotes = document.querySelector(".quotes");
+  if (quotes && quotes.children.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let current = 0;
+    quotes.classList.add("rotating");
+    quotes.children[current].classList.add("is-on");
+    setInterval(() => {
+      if (quotes.matches(":hover")) return;
+      quotes.children[current].classList.remove("is-on");
+      current = (current + 1) % quotes.children.length;
+      quotes.children[current].classList.add("is-on");
+    }, 8000);
+  }
+
+  // Ensemblen: väljaren byter alla porträtt på en gång (porträtt, leopard, scen).
+  const people = document.querySelector(".people[data-look]");
+  const looks = document.querySelectorAll(".look-picker button");
+  for (const button of looks) {
+    button.addEventListener("click", () => {
+      people.dataset.look = button.dataset.look;
+      for (const other of looks) other.setAttribute("aria-pressed", String(other === button));
     });
-    // Nästa gång musen kommer tillbaka förhandsvisar hover igen.
-    flip.addEventListener("mouseleave", () => {
-      if (!flip.dataset.show) flip.classList.remove("is-tapped");
+  }
+
+  // Kopiera-knappen (meddelandet till kompisarna).
+  for (const button of document.querySelectorAll("[data-copy]")) {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent);
+      } catch { return; }
+      const label = button.textContent;
+      button.textContent = button.dataset[lang === "en" ? "doneEn" : "doneSv"];
+      setTimeout(() => { button.textContent = label; }, 2000);
     });
   }
 
@@ -110,7 +163,7 @@
     const data = new FormData(event.target);
     const [n, m, o, s] = lang === "en"
       ? ["Name", "Email", "Occasion", "Booking request for Slams – "]
-      : ["Namn", "Mejl", "Tillfälle", "Förfrågan till Slams – "];
+      : ["Namn", "E-post", "Tillfälle", "Förfrågan till Slams – "];
     const body = [`${n}: ${data.get("name")}`, `${m}: ${data.get("email")}`,
       `${o}: ${data.get("occasion")}`, "", data.get("message")].join("\n");
     const subject = s + data.get("name");
