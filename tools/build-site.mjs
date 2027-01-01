@@ -300,7 +300,7 @@ const BLOCKS = {
 
 // ------------------------------------------------------------ strukturerad data
 
-const FICTION_ID = `${SITE}/slams-fiction/#series`;
+const SLAMS = { "@type": "PerformingGroup", "@id": `${SITE}/#slams`, name: "Slams", url: `${SITE}/` };
 
 function placeOf(show) {
   const venue = data.venueOf(show);
@@ -310,11 +310,7 @@ function placeOf(show) {
   return place;
 }
 
-// Passerade shower behåller sitt event — det är riktig historik — men tappar
-// sitt erbjudande. Att ligga kvar som InStock på en show som varit är det som
-// gjorde den gamla, handskrivna JSON-LD:n fel.
-function offersOf(show, isPast) {
-  if (isPast) return null;
+function offersOf(show) {
   const t = show.tickets;
   const offer = {
     "@type": "Offer",
@@ -330,13 +326,11 @@ function offersOf(show, isPast) {
 
 function eventOf(show, now) {
   const venue = data.venueOf(show);
-  const isPast = data.startTime(show) < now;
 
   const event = {
     "@type": "TheaterEvent",
     name: show.sv
   };
-  if (data.isFiction(show)) event.superEvent = { "@id": FICTION_ID };
 
   Object.assign(event, {
     startDate: data.startISO(show),
@@ -349,46 +343,20 @@ function eventOf(show, now) {
     image: `${SITE}/assets/hero-slams.jpg`,
     description: show.intro ? show.intro.sv : DESCRIPTIONS[show.desc].sv,
     location: placeOf(show),
-    performer: { "@id": `${SITE}/#slams` },
+    performer: SLAMS,
     organizer: { "@type": "Organization", ...venue.organizer }
   });
 
-  const offers = offersOf(show, isPast);
-  if (offers) event.offers = offers;
+  event.offers = offersOf(show);
   return event;
-}
-
-function seriesNode() {
-  const venue = data.VENUES.kransen;
-  return {
-    "@type": "EventSeries",
-    "@id": FICTION_ID,
-    name: "Slams Fiction",
-    url: `${SITE}/slams-fiction/`,
-    description:
-      "Slams Fiction är Slams egen återkommande show i Presens improkällare i Midsommarkransen i Stockholm. Ingenting är skrivet i förväg — hela kvällen byggs på publikens förslag och spelas bara en gång. Varje föreställning har en inbjuden gäst. Start 19:30, cirka två timmar inklusive paus, biljett 150 kr.",
-    inLanguage: "sv",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: {
-      "@type": "Place",
-      name: venue.name,
-      alternateName: venue.alternateName,
-      address: { "@type": "PostalAddress", ...venue.address }
-    },
-    performer: { "@id": `${SITE}/#slams` },
-    organizer: { "@type": "Organization", ...venue.organizer },
-    offers: {
-      "@type": "Offer",
-      price: "150",
-      priceCurrency: "SEK",
-      url: "https://presensimpro.se/forestallningar/?#kransenshower"
-    }
-  };
 }
 
 function eventsJsonLd(filter, now) {
   const list = filter === "fiction" ? SHOWS.filter(data.isFiction) : SHOWS;
-  const graph = [seriesNode(), ...list.map((s) => eventOf(s, now))];
+  // Bara kommande shower. Google läser varje post som ett evenemang, så en
+  // serie utan startdatum eller en passerad show utan biljett ger fel i
+  // Search Console.
+  const graph = list.filter((s) => data.startTime(s) >= now).map((s) => eventOf(s, now));
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2);
   return `<script type="application/ld+json" id="events-schema">\n${json}\n</script>`;
 }

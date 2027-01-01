@@ -49,9 +49,6 @@
   "@context": "https://schema.org",
   "@type": "TheaterEvent",
   "name": "Slams Fiction med Köttet",
-  "superEvent": {
-    "@id": "https://slamsimpro.se/slams-fiction/#series"
-  },
   "startDate": "2027-02-19T19:30:00+01:00",
   "endDate": "2027-02-19T21:30:00+01:00",
   "doorTime": "2027-02-19T19:00:00+01:00",
@@ -74,7 +71,10 @@
     }
   },
   "performer": {
-    "@id": "https://slamsimpro.se/#slams"
+    "@type": "PerformingGroup",
+    "@id": "https://slamsimpro.se/#slams",
+    "name": "Slams",
+    "url": "https://slamsimpro.se/"
   },
   "organizer": {
     "@type": "Organization",
